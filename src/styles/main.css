@@ -1,4 +1,8 @@
-@import './markdown.css';
+:root {
+  --bg-color: #FEFDF1;
+  --primary: #ff7a18;
+  --primary-second: #f04206;
+}
 
 html,
 body,
@@ -6,7 +10,9 @@ body,
   height: 100%;
   margin: 0;
   padding: 0;
+  background-color: var(--bg-color);
 }
+
 
 html.dark {
   background: #121212;
@@ -26,4 +32,8 @@ html.dark {
   left: 0;
   width: 100%;
   height: 2px;
+}
+
+.my-w {
+  width: 1200px;
 }
