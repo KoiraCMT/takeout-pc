@@ -1,18 +1,22 @@
 <script lang="ts" setup>
+import { useMerchantStore } from '~/store/merchant'
 
+const { t } = useI18n()
+const merchantStore = useMerchantStore()
+merchantStore.loadMerchant()
 </script>
 
 <template>
   <header flex justify-between text-black py-8>
     <div text-gray-6>
-      TASTE OF CHINA CHINESE TAKEAWAY
+      {{ merchantStore.merchant?.name }}
     </div>
     <div flex-1 flex justify-center>
       <router-link to="/" mr-20 style="color: var(--primary)">
-        Home
+        {{ t('home') }}
       </router-link>
-      <div>
-        Sales
+      <div cursor-pointer>
+        {{ t('sales') }}
       </div>
     </div>
     <div i-carbon-shopping-cart cursor-pointer />

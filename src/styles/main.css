@@ -2,6 +2,7 @@
   --bg-color: #FEFDF1;
   --primary: #ff7a18;
   --primary-second: #f04206;
+  --va-button-font-weight: normal;
 }
 
 html,
@@ -11,6 +12,7 @@ body,
   margin: 0;
   padding: 0;
   background-color: var(--bg-color);
+  overflow: hidden;
 }
 
 

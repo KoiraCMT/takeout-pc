@@ -20,7 +20,14 @@ export default defineConfig({
       '~/': `${path.resolve(__dirname, 'src')}/`,
     },
   },
-
+  server: {
+    host: true,
+    port: 3333,
+    proxy: {
+      // '/api': 'https://0643-180-111-105-244.ngrok.io/',
+      '/api': 'http://127.0.0.1:8000/',
+    },
+  },
   plugins: [
     Preview(),
 
