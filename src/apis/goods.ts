@@ -14,6 +14,7 @@ export interface Goods {
   specification: Specification | null
   maximum: number
   minimum: number
+  chinese: string
 }
 
 export interface Specification {
@@ -34,4 +35,8 @@ export interface CategoryWithGoods extends Category {
 
 export function getGoods(): Promise<Record<number, CategoryWithGoods>> {
   return http.get('/goods')
+}
+
+export function formatPrice(price: number): string {
+  return (price / 100).toFixed(2)
 }

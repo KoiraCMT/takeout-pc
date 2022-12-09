@@ -1,4 +1,4 @@
-import type { OpenState, YesOrNo } from '~/apis/CommonEnum'
+import type { MerchantType, OpenState, YesOrNo } from '~/apis/CommonEnum'
 import http from '~/utils/http'
 
 export interface Merchant {
@@ -14,12 +14,13 @@ export interface Merchant {
   need_postcode: YesOrNo
   // is_open: YesOrNo
   show_img: YesOrNo
+  show_chinese: YesOrNo
   opening_hour_with_delivery_mode: OpeningHourWithDeliveryMode[]
   today_open_hour: OpeningHourWithDeliveryMode | null
   range_and_mode: RangeAndMode
   open_state: OpenState
   can_book: YesOrNo
-  type: number
+  type: MerchantType
   index_images: string[]
 }
 

@@ -4,6 +4,7 @@ specifiers:
   '@antfu/eslint-config': ^0.27.0
   '@better-scroll/core': ^2.5.0
   '@better-scroll/mouse-wheel': ^2.5.0
+  '@better-scroll/scroll-bar': ^2.5.0
   '@iconify-json/carbon': ^1.1.8
   '@intlify/vite-plugin-vue-i18n': ^6.0.3
   '@types/nprogress': ^0.2.0
@@ -47,6 +48,7 @@ specifiers:
 dependencies:
   '@better-scroll/core': 2.5.0
   '@better-scroll/mouse-wheel': 2.5.0
+  '@better-scroll/scroll-bar': 2.5.0
   '@unocss/reset': 0.45.28
   '@vueuse/core': 9.3.0_vue@3.2.40
   '@vueuse/head': 0.9.7_vue@3.2.40
@@ -243,6 +245,12 @@ packages:
 
   /@better-scroll/mouse-wheel/2.5.0:
     resolution: {integrity: sha512-ZQLAinumoBlW+EO30bKWUcBhlhNh9fI9/8Q6KbIp4vkuUfAYzZPtaVjzFSTtbo5XTTqraH184jtUf3wY0zFNrA==}
+    dependencies:
+      '@better-scroll/core': 2.5.0
+    dev: false
+
+  /@better-scroll/scroll-bar/2.5.0:
+    resolution: {integrity: sha512-eHfVy6mr0Pj1wwmsdHeRgHssxTSOtdytNbAmFq37tvB0StKtPwgm9OFce8cDNM1XpmBfSH/R99PhKW7Qvid5RQ==}
     dependencies:
       '@better-scroll/core': 2.5.0
     dev: false

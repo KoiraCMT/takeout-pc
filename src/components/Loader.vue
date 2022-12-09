@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 withDefaults(defineProps<{
-  color: string
+  color?: string
+  size?: string
 }>(), {
   color: '#ff7a18',
+  size: '40px',
 })
 </script>
 
@@ -18,8 +20,8 @@ withDefaults(defineProps<{
 <style scoped>
 .vs-loading__load__animation {
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: v-bind(size);
+  height: v-bind(size);
   position: relative;
   display: flex;
   align-items: center;
@@ -29,7 +31,6 @@ withDefaults(defineProps<{
   position: relative;
   font-size: .65rem;
   font-weight: 700;
-  /*color: rgba(var(--primary),1);*/
   margin-top: 1px;
   z-index: 200;
 }

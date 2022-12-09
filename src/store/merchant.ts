@@ -4,7 +4,7 @@ import { getMerchantInfo } from '~/apis/merchant'
 
 export const useMerchantStore = defineStore('merchant', () => {
   const merchant = ref<Merchant | null>(null)
-
+  const symbol = computed(() => merchant.value?.local.symbol ?? '')
   const loadMerchant = async () => {
     if (merchant.value)
       return
@@ -13,6 +13,7 @@ export const useMerchantStore = defineStore('merchant', () => {
   return {
     merchant,
     loadMerchant,
+    symbol,
   }
 })
 

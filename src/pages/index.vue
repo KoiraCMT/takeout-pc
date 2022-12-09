@@ -1,10 +1,20 @@
 <script setup lang="ts">
 import { useRequest } from 'vue-request'
 import { getGoods } from '~/apis/goods'
+import { useIndexScroll } from '~/uses/pages'
+import { useMerchantStore } from '~/store/merchant'
+useTitle('Index')
 
 const { t } = useI18n()
-useTitle('Index')
+const merchantStore = useMerchantStore()
 const { data: categoriesWithGoods, loading } = useRequest(getGoods)
+const { menuWrapper, initScroll, menuIdx } = useIndexScroll()
+
+watch(() => categoriesWithGoods.value, () => {
+  nextTick(() => {
+    initScroll(document.querySelectorAll('.menu-item'))
+  })
+})
 </script>
 
 <template>
@@ -12,11 +22,40 @@ const { data: categoriesWithGoods, loading } = useRequest(getGoods)
     <h1 text-center mt-12 text-8>
       {{ t('menu') }}
     </h1>
-    <div mt-7>
-      <va-button v-for="category in categoriesWithGoods" :key="category.id" color="#EDECEB" mr-4 px-10 out round>
-        {{ category.name }}
-      </va-button>
+    <div ref="menuWrapper" mt-7 class="menu">
+      <div inline-block>
+        <div v-for="(item, idx) in categoriesWithGoods" :key="item.id" class="menu-item">
+          <va-button :color="menuIdx === idx ? 'primary' : '#EDECEB'" :text-color="menuIdx === idx ? 'white' : '' " mr-4 px-10 out round @click="menuIdx = idx">
+            {{ item.name }}
+          </va-button>
+        </div>
+      </div>
     </div>
+    <div v-if="categoriesWithGoods" ref="goodsWrapper" mt-5 class="goods-container">
+      <div flex-wrap flex>
+        <GoodsCard v-for="item in categoriesWithGoods[menuIdx].goods" :key="item.id" :goods="item" class="goods-item" mb-5 />
+      </div>
+    </div>
+    <Loading :value="loading" />
   </div>
-  <Loading :value="loading" />
 </template>
+
+<style>
+.menu {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.menu-item {
+  display: inline-block;
+}
+.goods-item {
+  margin-right: 25px;
+}
+.goods-item:nth-of-type(5n) {
+  margin-right: 0;
+}
+.goods-container {
+  height: 800px;
+  overflow-y: auto;
+}
+</style>
