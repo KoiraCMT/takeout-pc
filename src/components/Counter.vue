@@ -11,14 +11,12 @@ const showCustomerForm = ref(false)
 const add = () => {
   if (customerStore.customer.id === 0)
     showCustomerForm.value = true
-  else {
+  else
     num.value++
-  }
 }
 const minus = () => {
-  if (num.value > 0) {
+  if (num.value > 0)
     num.value--
-  }
 }
 </script>
 

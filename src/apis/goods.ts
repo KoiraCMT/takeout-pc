@@ -29,11 +29,28 @@ export interface Category {
   description: string
 }
 
+export interface SpecificationContent {
+  id: number
+  name: string
+  price: number
+  chinese: string
+  count?: number
+}
+
+export interface SpecificationOption {
+  id: number
+  name: string
+  compare: '=' | '>' | '<'
+  count: number
+  content: SpecificationContent[]
+  show_name: boolean
+}
+
 export interface CategoryWithGoods extends Category {
   goods: Goods[]
 }
 
-export function getGoods(): Promise<Record<number, CategoryWithGoods>> {
+export function getGoods(): Promise<CategoryWithGoods[]> {
   return http.get('/goods')
 }
 

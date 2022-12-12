@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { useRequest } from 'vue-request'
+import type { CategoryWithGoods } from '~/apis/goods'
 import { getGoods } from '~/apis/goods'
 import { useIndexScroll } from '~/uses/pages'
+
 useTitle('Index')
 
 const { t } = useI18n()
-const { data: categoriesWithGoods, loading } = useRequest(getGoods)
+const { data, loading } = useRequest<CategoryWithGoods[]>(getGoods)
+// 过滤规格和套餐商品
+const categoriesWithGoods = computed(() => {
+  return data.value?.map((it) => {
+    it.goods = it.goods.filter(item => item.specification_id === 0)
+    return it
+  }).filter(item => item.goods.length > 0)
+})
 const { menuWrapper, initScroll, menuIdx } = useIndexScroll()
 
 watch(() => categoriesWithGoods.value, () => {

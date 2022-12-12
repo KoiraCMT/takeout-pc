@@ -3,11 +3,13 @@ import type { Goods } from '~/apis/goods'
 import { formatPrice } from '~/apis/goods'
 import { useMerchantStore } from '~/store/merchant'
 import { MerchantType, OpenState, YesOrNo } from '~/apis/CommonEnum.js'
+import { useCartStore } from '~/store/cart'
+import type { CartItem } from '~/apis/cart'
 
 const props = defineProps<{
   goods: Goods
 }>()
-
+const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
 const price = formatPrice(props.goods.price)
 const canOperation = computed(() => merchantStore.merchant?.type === MerchantType.Default
@@ -20,7 +22,20 @@ const canOperation = computed(() => merchantStore.merchant?.type === MerchantTyp
   ),
 )
 
-const num = ref(0)
+const cartItem = computed<CartItem | null>(() => {
+  for (const k in cartStore.cart.goods) {
+    if (k.split('-')[0] === props.goods.id.toString())
+      return cartStore.cart.goods[k]
+  }
+  return null
+})
+const num = ref(cartItem.value?.count ?? 0)
+watch(() => num.value, (newVal, oldVal) => {
+  if (newVal > oldVal)
+    cartStore.add({ id: props.goods.id, category_id: props.goods.category_id, specification_id: props.goods.specification_id, specification_option_ids: {} })
+  else if (newVal < oldVal)
+    cartStore.minus({ id: props.goods.id, category_id: props.goods.category_id, specification_id: props.goods.specification_id, specification_option_ids: {} })
+})
 </script>
 
 <template>

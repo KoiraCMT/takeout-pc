@@ -1,9 +1,19 @@
 <script lang="ts" setup>
 import { useMerchantStore } from '~/store/merchant'
+import { useCustomerStore } from '~/store/customer'
+import { useCartStore } from '~/store/cart'
 
 const { t } = useI18n()
 const merchantStore = useMerchantStore()
 merchantStore.loadMerchant()
+const customerStore = useCustomerStore()
+const cartStore = useCartStore()
+watch(() => customerStore.customer.id, (val) => {
+  if (val !== 0)
+    cartStore.all()
+}, {
+  immediate: true,
+})
 </script>
 
 <template>
@@ -19,7 +29,9 @@ merchantStore.loadMerchant()
         {{ t('sales') }}
       </div>
     </div>
-    <div i-carbon-shopping-cart cursor-pointer />
+    <va-badge :text="cartStore.cart.length ?? ''">
+      <div i-carbon-shopping-cart cursor-pointer />
+    </va-badge>
   </header>
 </template>
 
