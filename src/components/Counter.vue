@@ -2,6 +2,7 @@
 import { useCustomerStore } from '~/store/customer'
 const props = defineProps<{
   modelValue: number
+  max?: number
 }>()
 const emit = defineEmits(['update:modelValue'])
 const num = useVModel(props, 'modelValue', emit)
@@ -59,5 +60,6 @@ const minus = () => {
 }
 .num-label {
   width: 30px;
+  text-align: center;
 }
 </style>

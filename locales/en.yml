@@ -8,10 +8,14 @@ go: GO
 home: Home
 sales: Sales
 menu: Menu
-phone: 'Phone'
-phonePlaceholder: 'Mobile phone'
-name: 'Name'
+phone: Phone
+phonePlaceholder: Mobile phone
+name: Name
 customerFormTitle: 'Please complete the following information: '
-confirm: 'Confirm'
+confirm: Confirm
 pleaseEnter: 'Please enter '
+login: Login
+account: Account
+item_in_total: 'There is 1 item in total | There are {count} items in total '
+empty: 'Empty'
 

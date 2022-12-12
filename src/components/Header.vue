@@ -14,6 +14,13 @@ watch(() => customerStore.customer.id, (val) => {
 }, {
   immediate: true,
 })
+const showCustomerForm = ref(false)
+const showCheckout = ref(false)
+
+const handleShowCheckout = () => {
+  if (cartStore.cart.length)
+    showCheckout.value = true
+}
 </script>
 
 <template>
@@ -29,10 +36,17 @@ watch(() => customerStore.customer.id, (val) => {
         {{ t('sales') }}
       </div>
     </div>
-    <va-badge :text="cartStore.cart.length ?? ''">
-      <div i-carbon-shopping-cart cursor-pointer />
-    </va-badge>
+    <div flex items-center>
+      <va-badge :text="cartStore.cart.length ?? ''">
+        <div i-carbon-shopping-cart cursor-pointer @click="handleShowCheckout" />
+      </va-badge>
+      <va-button round ml-6 px-4 text-color="white" @click="showCustomerForm = true">
+        {{ customerStore.customer.id ? t('account') : t('login') }}
+      </va-button>
+    </div>
   </header>
+  <CustomerFormModal v-model="showCustomerForm" />
+  <Checkout v-model="showCheckout" />
 </template>
 
 <style scoped>

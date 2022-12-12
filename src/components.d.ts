@@ -7,6 +7,7 @@ export {}
 
 declare module '@vue/runtime-core' {
   export interface GlobalComponents {
+    Checkout: typeof import('./components/Checkout.vue')['default']
     Counter: typeof import('./components/Counter.vue')['default']
     CustomerFormModal: typeof import('./components/CustomerFormModal.vue')['default']
     Footer: typeof import('./components/Footer.vue')['default']
