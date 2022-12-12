@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { useToast } from 'vuestic-ui'
+import { useToast } from 'vue-toastification'
 const hostname = window.location.hostname
 const merchantId = hostname.split('.')[0]
 // create an axios instance
@@ -15,16 +15,17 @@ http.interceptors.response.use(
   },
   (error) => {
     const { data, status } = error.response
-    const { init } = useToast()
+    const toast = useToast()
     if (status === 422) {
       // eslint-disable-next-line no-unreachable-loop
       for (const errorsKey in data.errors) {
-        init({ color: 'danger', message: data.errors[errorsKey] })
+        toast.error(data.errors[errorsKey])
         break
       }
     }
     else if (status === 400) {
-      init({ color: 'warning', message: data.message })
+      toast.warning(data.message)
+      window.location.href = '/404'
     }
     return Promise.reject(error.response)
   },

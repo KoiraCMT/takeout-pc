@@ -39,3 +39,7 @@ html.dark {
 .my-w {
   width: 1200px;
 }
+
+.w-100 {
+  width: 100%;
+}

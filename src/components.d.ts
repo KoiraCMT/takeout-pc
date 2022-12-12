@@ -8,12 +8,12 @@ export {}
 declare module '@vue/runtime-core' {
   export interface GlobalComponents {
     Counter: typeof import('./components/Counter.vue')['default']
+    CustomerFormModal: typeof import('./components/CustomerFormModal.vue')['default']
     Footer: typeof import('./components/Footer.vue')['default']
     GoodsCard: typeof import('./components/GoodsCard.vue')['default']
     Header: typeof import('./components/Header.vue')['default']
     Loader: typeof import('./components/Loader.vue')['default']
     Loading: typeof import('./components/Loading.vue')['default']
-    Overlay: typeof import('./components/Overlay.vue')['default']
     README: typeof import('./components/README.md')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

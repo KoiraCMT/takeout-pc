@@ -2,11 +2,9 @@
 import { useRequest } from 'vue-request'
 import { getGoods } from '~/apis/goods'
 import { useIndexScroll } from '~/uses/pages'
-import { useMerchantStore } from '~/store/merchant'
 useTitle('Index')
 
 const { t } = useI18n()
-const merchantStore = useMerchantStore()
 const { data: categoriesWithGoods, loading } = useRequest(getGoods)
 const { menuWrapper, initScroll, menuIdx } = useIndexScroll()
 

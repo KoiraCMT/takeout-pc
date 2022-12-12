@@ -8,3 +8,10 @@ go: GO
 home: Home
 sales: Sales
 menu: Menu
+phone: 'Phone'
+phonePlaceholder: 'Mobile phone'
+name: 'Name'
+customerFormTitle: 'Please complete the following information: '
+confirm: 'Confirm'
+pleaseEnter: 'Please enter '
+
