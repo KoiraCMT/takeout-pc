@@ -1,9 +1,19 @@
-import { VaBadge, VaButton, VaDivider, VaForm, VaImage, VaInput, VaModal, createVuesticEssential } from 'vuestic-ui'
+import {
+  VaBadge,
+  VaButton,
+  VaDivider,
+  VaForm,
+  VaImage,
+  VaInput,
+  VaModal,
+  VaTab,
+  VaTabs, createVuesticEssential,
+} from 'vuestic-ui'
 import type { UserModule } from '~/types'
 import 'vuestic-ui/styles/essential.css'
 export const install: UserModule = ({ app }) => {
   app.use(createVuesticEssential({
-    components: { VaButton, VaImage, VaModal, VaForm, VaInput, VaBadge, VaDivider },
+    components: { VaButton, VaImage, VaModal, VaForm, VaInput, VaBadge, VaDivider, VaTabs, VaTab },
     config: {
       colors: {
         variables: {

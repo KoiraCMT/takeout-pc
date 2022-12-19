@@ -38,11 +38,12 @@ watch(() => categoriesWithGoods.value, () => {
         </div>
       </div>
     </div>
-    <div v-if="categoriesWithGoods" ref="goodsWrapper" mt-5 class="goods-container">
-      <div flex-wrap flex>
+
+    <perfect-scrollbar v-if="categoriesWithGoods" vertical mt-5 class="goods-container">
+      <div flex flex-wrap style="padding-right: 10px">
         <GoodsCard v-for="item in categoriesWithGoods[menuIdx].goods" :key="item.id" :goods="item" class="goods-item" mb-5 />
       </div>
-    </div>
+    </perfect-scrollbar>
     <Loading :value="loading" />
   </div>
 </template>
@@ -56,13 +57,12 @@ watch(() => categoriesWithGoods.value, () => {
   display: inline-block;
 }
 .goods-item {
-  margin-right: 25px;
+  margin-right: 20px;
 }
 .goods-item:nth-of-type(5n) {
-  margin-right: 0;
+  margin-right: 10px;
 }
 .goods-container {
-  height: 800px;
-  overflow-y: auto;
+  height: 400px;
 }
 </style>

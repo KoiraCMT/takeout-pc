@@ -2,36 +2,44 @@
 import { useCartStore } from '~/store/cart'
 import { useMerchantStore } from '~/store/merchant'
 import { formatPrice } from '~/apis/goods'
-
+import PlaceOrder from '~/components/PlaceOrder.vue'
 const props = defineProps<{
   modelValue: boolean
 }>()
+
 const emit = defineEmits(['update:modelValue'])
+
 const { t } = useI18n()
 const visible = useVModel(props, 'modelValue', emit)
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
+
+const handleEmpty = () => {
+  cartStore.empty()
+  visible.value = false
+}
 </script>
 
 <template>
-  <va-modal v-model="visible">
+  <va-modal v-model="visible" max-width="1200px">
     <template #content>
       <div flex style="max-width: 1200px">
-        <div style="max-height: 800px;overflow-y: auto" px-5>
+        <div pl-5 style="flex: 4">
           <div flex mb-10 justify-between items-end>
             <h2 v-t="{ path: 'item_in_total', args: { count: cartStore.cart.length } }" text-5>
               {{ t('login') }}
             </h2>
-            <small cursor-pointer class="gray-hover">{{ t('empty') }}</small>
+            <small cursor-pointer class="gray-hover" @click="handleEmpty">{{ t('empty') }}</small>
           </div>
-
-          <GoodsCard v-for="(item, idx) in cartStore.cart.goods" :key="idx" :goods="item" type="cart" mb-5 />
-          <h2 text-right text-5>
-            {{ `${merchantStore.symbol} ${formatPrice(cartStore.cart.total)}` }}
+          <perfect-scrollbar style="max-height: 700px" pr-5>
+            <GoodsCard v-for="(item, idx) in cartStore.cart.goods" :key="idx" :goods="item" type="cart" mb-5 />
+          </perfect-scrollbar>
+          <h2 text-right text-5 mt-5>
+            {{ `${t('subtotal')}: ${merchantStore.symbol} ${formatPrice(cartStore.cart.total)}` }}
           </h2>
         </div>
-        <va-divider vertical />
-        <div>123</div>
+        <va-divider vertical mx-5 />
+        <PlaceOrder style="flex: 5" />
       </div>
     </template>
   </va-modal>

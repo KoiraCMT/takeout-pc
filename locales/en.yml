@@ -1,6 +1,3 @@
-button:
-  toggle_dark: Toggle dark mode
-  toggle_langs: Change languages
 not-found: Not found
 about: About
 back: Back
@@ -18,4 +15,20 @@ login: Login
 account: Account
 item_in_total: 'There is 1 item in total | There are {count} items in total '
 empty: 'Empty'
+collection: 'Collection'
+delivery: 'Delivery'
+postcode: 'Postcode'
+town: 'Town'
+address: 'Address'
+invalid_postcode: 'Invalid postcode'
+subtotal: 'Subtotal'
+total: 'Total'
+over_off: '{discount} off, over {total}'
+packing_charge: 'Packing charge'
+service_money: 'Service charge'
+delivery_charge: 'Delivery charge'
+address_error: 'The address is incorrect or the shipping address is outside the shipping range of the merchant.'
+online_payment_fee: 'Online payment fee'
+
+
 

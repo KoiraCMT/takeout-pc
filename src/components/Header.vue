@@ -14,6 +14,9 @@ watch(() => customerStore.customer.id, (val) => {
 }, {
   immediate: true,
 })
+watch(() => merchantStore.merchant, (val) => {
+  cartStore.setType(val)
+})
 const showCustomerForm = ref(false)
 const showCheckout = ref(false)
 

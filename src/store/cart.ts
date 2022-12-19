@@ -2,7 +2,8 @@ import { acceptHMRUpdate, defineStore } from 'pinia'
 import type { Cart, GoodsForm } from '~/apis/cart'
 import { addGoods, emptyCart, getCart, removeGoods } from '~/apis/cart'
 import { useCustomerStore } from '~/store/customer'
-import { OrderType } from '~/apis/CommonEnum'
+import { MerchantSupportedMode, OrderType } from '~/apis/CommonEnum'
+import type { Merchant } from '~/apis/merchant'
 
 export const useCartStore = defineStore('cart', () => {
   const customerStore = useCustomerStore()
@@ -48,12 +49,47 @@ export const useCartStore = defineStore('cart', () => {
 
   const all = () => getCart(customerStore.customer.phone, cart.value.type).then(res => setCart(res))
 
+  const setType = (merchant: Merchant | null) => {
+    cart.value.type = merchant?.range_and_mode.mode === MerchantSupportedMode.Collection ? OrderType.Collection : OrderType.Delivery
+  }
+
+  const isFreightFree = computed(() => {
+    const promotions = cart.value.promotions
+    if (
+      customerStore.customer.postcode
+      && promotions[5]
+      && cart.value.distance_and_charge.cost
+      && cart.value.distance_and_charge.cost >= 0
+      && cart.value.distance_and_charge.length === 0
+    ) {
+      const postcodePromotions = promotions[5]
+
+      for (const it of postcodePromotions.promotions!) {
+        if (it.postcode_prefixes.find(item => customerStore.customer.postcode.startsWith(item)))
+          return true
+      }
+    }
+    else {
+      return (
+        promotions[4]
+        && cart.value.distance_and_charge.length > 0
+        && cart.value.distance_and_charge.label !== ''
+        && cart.value.distance_and_charge.cost
+        && cart.value.distance_and_charge.cost >= 0
+        && cart.value.distance_and_charge.length <= promotions[4].promotion.distance
+      )
+    }
+    return false
+  })
+
   return {
     cart,
+    isFreightFree,
     add,
     minus,
     empty,
     all,
+    setType,
   }
 })
 

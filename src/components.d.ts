@@ -15,6 +15,7 @@ declare module '@vue/runtime-core' {
     Header: typeof import('./components/Header.vue')['default']
     Loader: typeof import('./components/Loader.vue')['default']
     Loading: typeof import('./components/Loading.vue')['default']
+    PlaceOrder: typeof import('./components/PlaceOrder.vue')['default']
     README: typeof import('./components/README.md')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

@@ -1,4 +1,4 @@
-import type { MerchantType, OpenState, YesOrNo } from '~/apis/CommonEnum'
+import type { MerchantSupportedMode, MerchantType, OpenState, PaymentMethod, YesOrNo } from '~/apis/CommonEnum'
 import http from '~/utils/http'
 
 export interface Merchant {
@@ -33,7 +33,7 @@ export interface Local {
 }
 
 export interface RangeAndMode {
-  mode: string
+  mode: MerchantSupportedMode
   range: string[]
 }
 
@@ -46,3 +46,42 @@ export function getMerchantInfo(): Promise<Merchant> {
   return http.get('/info')
 }
 
+export interface Delivery {
+  can_book: YesOrNo
+  starting_price: number
+  delivery_charge: number
+  service_charge: number
+  delivery_time: string
+  prepare_time: string
+  collection_charge: number
+  has_town_charges: boolean
+  service_rate: number
+  packing_charge: number
+  delivery_surcharge: number
+  postcode_charges: {
+    postcode_prefix: string
+    starting_price: number
+  }[]
+  town_charges: {
+    town: string
+    starting_price: number
+  }[]
+}
+
+export function getDelivery(): Promise<Delivery> {
+  return http.get('/delivery')
+}
+
+export interface PaymentConfiguration {
+  id: number
+  merchant_id: number
+  online_payment_rate: number
+  collection_payment_method: PaymentMethod
+  online_minimum_charge: number
+  takeout_payment_method: PaymentMethod
+  online_payment_methods: string[]
+}
+
+export function getPaymentConfiguration(): Promise<PaymentConfiguration> {
+  return http.get('payment-configuration')
+}

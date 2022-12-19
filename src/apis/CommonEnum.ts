@@ -4,7 +4,6 @@ export enum YesOrNo {
 }
 
 export enum OrderType {
-  None = 0,
   Delivery = 1,
   Collection = 2,
 }
@@ -62,6 +61,7 @@ export enum PromotionType {
 }
 
 export enum PaymentMethod {
+  None,
   Online = 1,
   Cash = 2,
   All = 3,

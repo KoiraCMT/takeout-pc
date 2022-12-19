@@ -15,15 +15,7 @@ const props = withDefaults(defineProps<{
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
 const price = formatPrice(props.goods.price)
-const canOperation = computed(() => merchantStore.merchant?.type === MerchantType.Default
-  && (
-    merchantStore.merchant?.open_state === OpenState.Opening
-    || (
-      merchantStore.merchant?.can_book === YesOrNo.Yes
-      && merchantStore.merchant?.open_state === OpenState.DurationResting
-    )
-  ),
-)
+
 const cartItem = computed<CartItem | null>(() => {
   for (const k in cartStore.cart.goods) {
     if (k.split('-')[0] === props.goods.id.toString())
@@ -74,7 +66,7 @@ watch(() => num.value, (newVal, oldVal) => {
     </small>
     <div mt-auto flex justify-between items-center>
       <span>{{ merchantStore.symbol + price }}</span>
-      <div v-if="canOperation">
+      <div v-if="merchantStore.opening">
         <Counter v-if="!loading" v-model="num" />
         <Loader v-else size="20px" />
       </div>

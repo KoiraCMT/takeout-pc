@@ -5,6 +5,7 @@ import App from './App.vue'
 import type { UserModule } from './types'
 import generatedRoutes from '~pages'
 
+import 'material-design-icons-iconfont/dist/material-design-icons.min.css'
 import '@unocss/reset/tailwind.css'
 import './styles/main.css'
 import 'uno.css'

@@ -54,6 +54,6 @@ export function getGoods(): Promise<CategoryWithGoods[]> {
   return http.get('/goods')
 }
 
-export function formatPrice(price: number): string {
-  return (price / 100).toFixed(2)
+export function formatPrice(price?: number): string {
+  return ((price ?? 0) / 100).toFixed(2)
 }

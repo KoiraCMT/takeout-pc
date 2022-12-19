@@ -1,5 +1,7 @@
 import { acceptHMRUpdate, defineStore } from 'pinia'
-import type { Customer } from '~/apis/customer'
+import { useRequest } from 'vue-request'
+import type { Customer, DistanceAndCharge } from '~/apis/customer'
+import { getDistanceAndCharge, updateCustomerAddress } from '~/apis/customer'
 
 export const useCustomerStore = defineStore('customer', () => {
   const customer = useStorage('user', {
@@ -11,8 +13,26 @@ export const useCustomerStore = defineStore('customer', () => {
     town: '',
   } as Customer)
 
+  const updateAddress = () => {
+    const { run: go, loading } = useRequest(updateCustomerAddress, {
+      manual: true,
+    })
+    const run = () => {
+      return go(customer.value.id, { postcode: customer.value.postcode, address: customer.value.address, town: customer.value.town })
+    }
+    return {
+      run, loading,
+    }
+  }
+
+  const distanceAndCharge = (): Promise<DistanceAndCharge> => {
+    return getDistanceAndCharge(customer.value.id)
+  }
+
   return {
     customer,
+    updateAddress,
+    getDistanceAndCharge: distanceAndCharge,
   }
 })
 
