@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import dayjs from 'dayjs'
+import { useToast } from 'vue-toastification'
 import { useMerchantStore } from '~/store/merchant'
-import { MerchantSupportedMode, OrderType, PaymentMethod } from '~/apis/CommonEnum.js'
+import { MerchantSupportedMode, OpenState, OrderType, PaymentMethod } from '~/apis/CommonEnum.js'
 import { useCustomerStore } from '~/store/customer'
 import { required } from '~/utils/formRules'
 import { usePostcode } from '~/uses/usePostcode'
@@ -9,6 +11,8 @@ import { promotionLabels } from '~/utils/helper'
 import { formatPrice } from '~/apis/goods'
 import type { StoreOrder } from '~/apis/order'
 import { useCost } from '~/uses/useCost'
+import { getDeliveryTimes } from '~/apis/common'
+import { usePlaceOrder } from '~/uses/pages/placeOrder'
 const { t } = useI18n()
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
@@ -46,15 +50,96 @@ const handleConfirm = () => {
     run().then(() => loadDistanceAndCharge())
 }
 loadDistanceAndCharge()
-const { serviceCharge, onlinePaymentFee, wrapTotal, goodsWithPromotionPrice } = useCost()
+const { serviceCharge, onlinePaymentFee, wrapTotal, startingPrice } = useCost()
 
 const promotions = computed(() => promotionLabels(cartStore.cart.promotions, merchantStore.symbol))
-const placeOrderData = reactive<Omit<StoreOrder, 'gift_index' | 'online_payment_method' | 'type'>>({
+
+const placeOrderData = reactive<StoreOrder>({
+  type: cartStore.cart.type!,
+  online_payment_method: 'stripe',
   payment_method: PaymentMethod.None,
   note: '',
   delivery_at: '',
+  gift_index: 0,
 })
-const total = wrapTotal(ref(placeOrderData.payment_method))
+const noteLength = 100
+watch(() => placeOrderData.note, (val) => {
+  if (val.length > noteLength)
+    placeOrderData.note = val.substr(0, 100)
+})
+const total = wrapTotal(toRef(placeOrderData, 'payment_method'))
+
+let timer: NodeJS.Timer
+const updateDeliveryTimesIntervalMinute = () => {
+  if (timer)
+    clearInterval(timer)
+  timer = setInterval(() => {
+    const times = placeOrderData.delivery_at.split('~')
+    placeOrderData.delivery_at = times
+      .map((it) => {
+        const [hour, minutes] = it.split(':')
+        return dayjs().hour(parseInt(hour)).minute(parseInt(minutes)).add(1, 'm').format('HH:mm')
+      })
+      .join('~')
+  }, 1000 * 60)
+}
+
+onBeforeUnmount(() => {
+  clearInterval(timer)
+})
+
+const deliveryTimes = ref<string[]>([])
+watch(() => cartStore.cart.type, (val) => {
+  getDeliveryTimes(val as OrderType).then((res) => {
+    deliveryTimes.value = res
+    placeOrderData.delivery_at = res[0]
+    if (merchantStore.merchant!.open_state === OpenState.Opening)
+      updateDeliveryTimesIntervalMinute()
+  })
+}, {
+  immediate: true,
+})
+
+const { formatPaymentMethod } = usePlaceOrder()
+const paymentMethods = formatPaymentMethod(placeOrderData)
+const paymentMethodRule = [(val: number) => val !== 0]
+const toast = useToast()
+const checkoutLoading = ref(false)
+const handleCheckout = () => {
+  if (placeOrderData.payment_method === PaymentMethod.None) {
+    toast.warning(t('payment_method_tip'))
+    return
+  }
+
+  if (placeOrderData.type === OrderType.Delivery && distanceAndCharge.value === null) {
+    toast.warning(t('address_error'))
+    return
+  }
+
+  checkoutLoading.value = true
+}
+
+const canCheckout = computed(() => {
+  return placeOrderData.payment_method !== PaymentMethod.None
+    && (
+      (cartStore.cart.type === OrderType.Delivery && startingPrice.value <= cartStore.cart.total)
+      || (cartStore.cart.type === OrderType.Collection && (merchantStore.delivery?.collection_charge ?? 0) <= cartStore.cart.total)
+    )
+})
+
+const onlineMinimumChargeTip = computed(() => {
+  if (placeOrderData.payment_method === PaymentMethod.Online
+    && merchantStore.paymentConfig!.online_minimum_charge
+    && cartStore.cart.total < merchantStore.paymentConfig!.online_minimum_charge
+  )
+    return t('online_minimum_charge_tip', { total: merchantStore.symbol + formatPrice(merchantStore.paymentConfig?.online_minimum_charge) })
+
+  return ''
+})
+
+const startingCharge = computed(() => {
+  return merchantStore.symbol + formatPrice(cartStore.cart.type === OrderType.Delivery ? startingPrice.value : (merchantStore.delivery?.collection_charge ?? 0))
+})
 </script>
 
 <template>
@@ -84,16 +169,28 @@ const total = wrapTotal(ref(placeOrderData.payment_method))
         {{ customerStore.customer.name }}
         <span ml-4>{{ customerStore.customer.phone }}</span>
       </div>
-      <va-form v-if="cartStore.cart.type === OrderType.Delivery" ref="form">
-        <div flex justify-evently>
-          <va-input v-if="merchantStore.merchant?.need_postcode" v-model="customerStore.customer.postcode" :label="t('postcode')" style="margin-right: 10px;width: 130px" :rules="postcodeRules" />
-          <va-input v-model="customerStore.customer.address" :label="t('address')" style="flex: 3;margin-right: 10px" :rules="addressRules" />
-          <va-input v-if="merchantStore.delivery?.has_town_charges" v-model="customerStore.customer.town" :label="t('town')" style="width: 130px;margin-right: 10px" />
-          <va-button text-color="white" :loading="addressLoading" @click="handleConfirm">
-            {{ t('confirm') }}
-          </va-button>
-        </div>
-      </va-form>
+      <template v-if="cartStore.cart.type === OrderType.Delivery">
+        <va-form ref="form">
+          <div flex justify-evently>
+            <va-input v-if="merchantStore.merchant?.need_postcode" v-model="customerStore.customer.postcode" :label="t('postcode')" style="margin-right: 10px;width: 130px" :rules="postcodeRules" />
+            <va-input v-model="customerStore.customer.address" :label="t('address')" style="flex: 3;margin-right: 10px" :rules="addressRules" />
+            <va-input v-if="merchantStore.delivery?.has_town_charges" v-model="customerStore.customer.town" :label="t('town')" style="width: 130px;margin-right: 10px" />
+            <va-button text-color="white" :loading="addressLoading" @click="handleConfirm">
+              {{ t('confirm') }}
+            </va-button>
+          </div>
+        </va-form>
+      </template>
+
+      <div v-if="cartStore.gifts.length > 0" flex mt-4 items-center>
+        <div v-t="'gift'" mr-6 />
+        <va-select v-model="placeOrderData.gift_index" :options="cartStore.gifts" value-by="value" text-by="label" />
+      </div>
+
+      <div flex mt-4 items-center>
+        <div v-t="cartStore.cart.type === OrderType.Delivery ? 'expected_delivery_time' : 'take_time'" mr-6 />
+        <va-select v-model="placeOrderData.delivery_at" :options="deliveryTimes" />
+      </div>
 
       <va-divider mt-4 />
       <div v-for="(promotion, idx) in promotions" :key="idx" justify-between flex w-60>
@@ -149,8 +246,41 @@ const total = wrapTotal(ref(placeOrderData.payment_method))
       </div>
       <va-divider mt-4 />
       <va-form ref="orderForm">
-        <h2>Payment</h2>
+        <h2 v-t="'payment'" mb-3 />
+        <div v-for="(label, idx) in paymentMethods" :key="idx">
+          <va-radio v-model="placeOrderData.payment_method" :option="parseInt(idx)" :rules="paymentMethodRule">
+            <div flex items-center>
+              <div v-if="parseInt(idx) === PaymentMethod.Cash" i-carbon-money color-orange mr-3 text-6 />
+              <div v-else-if="parseInt(idx) === PaymentMethod.Online" i-carbon-carbon-for-ibm-dotcom color-orange mr-3 text-6 />
+              {{ label }}
+            </div>
+          </va-radio>
+        </div>
+
+        <va-divider mt-4 />
+        <h2 v-t="'note'" mb-3 />
+        <va-input
+          v-model="placeOrderData.note"
+          style="width: 70%"
+          type="textarea"
+          :max-length="noteLength"
+          counter
+        />
+        <img src="/allergy.jpeg" style="width: 70%">
       </va-form>
+      <div mt-4>
+        <p v-if="merchantStore.merchant.remind" text-5="">
+          {{ merchantStore.merchant.remind }}
+        </p>
+        <div text-right color-red>
+          {{ onlineMinimumChargeTip }}
+        </div>
+        <div flex flex-row-reverse mt-1>
+          <va-button text-color="white" :disabled="!canCheckout || onlineMinimumChargeTip !== ''" :loading="checkoutLoading" @click="handleCheckout">
+            {{ canCheckout ? t('checkout') : `${t('order_at_least')}  ${startingCharge}` }}
+          </va-button>
+        </div>
+      </div>
     </div>
   </div>
 </template>

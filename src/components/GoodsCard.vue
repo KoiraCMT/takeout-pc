@@ -25,7 +25,8 @@ const cartItem = computed<CartItem | null>(() => {
 })
 const num = ref(cartItem.value?.count ?? 0)
 watch(() => cartItem.value?.count, (val) => {
-  num.value = val ?? 0
+  if (val === num.value || (!val || val - num.value > 1))
+    num.value = val ?? 0
 })
 const loading = ref(false)
 watch(() => num.value, (newVal, oldVal) => {

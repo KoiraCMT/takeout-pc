@@ -64,7 +64,6 @@ export enum PaymentMethod {
   None,
   Online = 1,
   Cash = 2,
-  All = 3,
 }
 
 export enum PaymentStatus {

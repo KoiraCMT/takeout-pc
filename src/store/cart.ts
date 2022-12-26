@@ -2,7 +2,7 @@ import { acceptHMRUpdate, defineStore } from 'pinia'
 import type { Cart, GoodsForm } from '~/apis/cart'
 import { addGoods, emptyCart, getCart, removeGoods } from '~/apis/cart'
 import { useCustomerStore } from '~/store/customer'
-import { MerchantSupportedMode, OrderType } from '~/apis/CommonEnum'
+import { MerchantSupportedMode, OrderType, PromotionType } from '~/apis/CommonEnum'
 import type { Merchant } from '~/apis/merchant'
 
 export const useCartStore = defineStore('cart', () => {
@@ -21,6 +21,11 @@ export const useCartStore = defineStore('cart', () => {
       cost: 0,
       label: '',
     },
+  })
+
+  const gifts = computed(() => {
+    const promotion = cart.value.promotions[PromotionType.Gift]
+    return promotion ? promotion.promotion.gifts.map((it, idx) => ({ value: idx, label: `${it.name} * ${it.amount}` })) : []
   })
 
   const setCart = (data: Cart) => {
@@ -85,6 +90,7 @@ export const useCartStore = defineStore('cart', () => {
   return {
     cart,
     isFreightFree,
+    gifts,
     add,
     minus,
     empty,
