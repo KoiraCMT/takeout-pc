@@ -13,6 +13,7 @@ import type { StoreOrder } from '~/apis/order'
 import { useCost } from '~/uses/useCost'
 import { getDeliveryTimes } from '~/apis/common'
 import { usePlaceOrder } from '~/uses/pages/placeOrder'
+import { storeOrder } from '~/apis/order'
 const { t } = useI18n()
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
@@ -115,8 +116,12 @@ const handleCheckout = () => {
     toast.warning(t('address_error'))
     return
   }
-
   checkoutLoading.value = true
+  storeOrder(customerStore.customer.id, placeOrderData).then((res) => {
+    console.log(res)
+  }).finally(() => {
+    checkoutLoading.value = false
+  })
 }
 
 const canCheckout = computed(() => {

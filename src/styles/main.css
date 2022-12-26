@@ -43,3 +43,6 @@ html.dark {
 .w-100 {
   width: 100%;
 }
+.font-emphasize {
+  color: var(--primary);
+}

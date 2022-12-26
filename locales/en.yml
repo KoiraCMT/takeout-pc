@@ -41,4 +41,5 @@ starting_price: 'Starting price'
 online_minimum_charge_tip: 'You need more than {total} to be paid online.'
 order_at_least: 'Order at least'
 checkout: 'Checkout'
-
+submit_success: 'Submitted successfully'
+submit_success_desc: 'Your order has been submitted. After <span class="font-emphasize">{second}</span> seconds, go to the order'
