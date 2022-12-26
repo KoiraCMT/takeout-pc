@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import dayjs from 'dayjs'
 import { useToast } from 'vue-toastification'
+import { useRouter } from 'vue-router'
 import { useMerchantStore } from '~/store/merchant'
 import { MerchantSupportedMode, OpenState, OrderType, PaymentMethod } from '~/apis/CommonEnum.js'
 import { useCustomerStore } from '~/store/customer'
@@ -14,12 +15,14 @@ import { useCost } from '~/uses/useCost'
 import { getDeliveryTimes } from '~/apis/common'
 import { usePlaceOrder } from '~/uses/pages/placeOrder'
 import { storeOrder } from '~/apis/order'
+import { useAppStore } from '~/store/app'
 const { t } = useI18n()
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
 merchantStore.loadDelivery()
 merchantStore.loadPaymentConfig()
 const customerStore = useCustomerStore()
+const appStore = useAppStore()
 const { isValidUKPostcode, formatUKPostcode } = usePostcode()
 const tabIndex = ref(!cartStore.cart?.type ? 0 : cartStore.cart.type - 1)
 watch(() => tabIndex.value, (val) => {
@@ -106,6 +109,7 @@ const paymentMethods = formatPaymentMethod(placeOrderData)
 const paymentMethodRule = [(val: number) => val !== 0]
 const toast = useToast()
 const checkoutLoading = ref(false)
+const router = useRouter()
 const handleCheckout = () => {
   if (placeOrderData.payment_method === PaymentMethod.None) {
     toast.warning(t('payment_method_tip'))
@@ -118,7 +122,12 @@ const handleCheckout = () => {
   }
   checkoutLoading.value = true
   storeOrder(customerStore.customer.id, placeOrderData).then((res) => {
-    console.log(res)
+    appStore.hiddenCart()
+    if (placeOrderData.payment_method === PaymentMethod.Online)
+      router.push(`/payment/${res.id}`)
+
+    else
+      router.push(`/success/${res.id}`)
   }).finally(() => {
     checkoutLoading.value = false
   })

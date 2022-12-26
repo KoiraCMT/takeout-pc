@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 const route = useRoute()
 const id = route.params.id
+console.log(id)
 const { t } = useI18n()
 </script>
 

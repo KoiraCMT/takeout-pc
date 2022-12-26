@@ -2,6 +2,7 @@
 import { useMerchantStore } from '~/store/merchant'
 import { useCustomerStore } from '~/store/customer'
 import { useCartStore } from '~/store/cart'
+import { useAppStore } from '~/store/app'
 
 const { t } = useI18n()
 const merchantStore = useMerchantStore()
@@ -18,12 +19,12 @@ watch(() => merchantStore.merchant, (val) => {
   cartStore.setType(val)
 })
 const showCustomerForm = ref(false)
-const showCheckout = ref(false)
-
+const appStore = useAppStore()
 const handleShowCheckout = () => {
   if (cartStore.cart.length)
-    showCheckout.value = true
+    appStore.showCart()
 }
+const route = useRoute()
 </script>
 
 <template>
@@ -32,14 +33,14 @@ const handleShowCheckout = () => {
       {{ merchantStore.merchant?.name }}
     </div>
     <div flex-1 flex justify-center>
-      <router-link to="/" mr-20 style="color: var(--primary)">
+      <router-link to="/" mr-20 :style="{ color: route.name === 'index' ? 'var(--primary)' : '' }" hover-color-orange>
         {{ t('home') }}
       </router-link>
       <div cursor-pointer>
         {{ t('sales') }}
       </div>
     </div>
-    <div flex items-center>
+    <div v-if="route.name === 'index'" flex items-center>
       <va-badge :text="cartStore.cart.length ?? ''">
         <div i-carbon-shopping-cart cursor-pointer @click="handleShowCheckout" />
       </va-badge>
@@ -49,7 +50,7 @@ const handleShowCheckout = () => {
     </div>
   </header>
   <CustomerFormModal v-model="showCustomerForm" />
-  <Checkout v-model="showCheckout" />
+  <Checkout />
 </template>
 
 <style scoped>

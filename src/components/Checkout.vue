@@ -3,25 +3,20 @@ import { useCartStore } from '~/store/cart'
 import { useMerchantStore } from '~/store/merchant'
 import { formatPrice } from '~/apis/goods'
 import PlaceOrder from '~/components/PlaceOrder.vue'
-const props = defineProps<{
-  modelValue: boolean
-}>()
-
-const emit = defineEmits(['update:modelValue'])
+import { useAppStore } from '~/store/app'
 
 const { t } = useI18n()
-const visible = useVModel(props, 'modelValue', emit)
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
-
+const appStore = useAppStore()
 const handleEmpty = () => {
   cartStore.empty()
-  visible.value = false
+  appStore.hiddenCart()
 }
 </script>
 
 <template>
-  <va-modal v-model="visible" max-width="1200px">
+  <va-modal v-model="appStore.cartVisible" max-width="1200px">
     <template #content>
       <div flex style="max-width: 1200px">
         <div pl-5 style="width: 480px" flex flex-col>
