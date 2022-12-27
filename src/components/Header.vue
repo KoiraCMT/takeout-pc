@@ -25,6 +25,10 @@ const handleShowCheckout = () => {
     appStore.showCart()
 }
 const route = useRoute()
+watch(() => route.name, (val) => {
+  if (val === 'success-id')
+    cartStore.all()
+})
 </script>
 
 <template>

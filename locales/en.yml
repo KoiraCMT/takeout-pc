@@ -31,11 +31,11 @@ address_error: 'The address is incorrect or the shipping address is outside the 
 online_payment_fee: 'Online payment fee'
 expected_delivery_time: 'Expected delivery time'
 take_time: 'Take time'
-gift: Gift
+gift: 'Gift'
 online_payment: 'Online payment'
 cash: 'Pay cash'
-payment: Payment
-note: Note
+payment: 'Payment'
+note: 'Note'
 payment_method_tip: 'Please select a payment method'
 starting_price: 'Starting price'
 online_minimum_charge_tip: 'You need more than {total} to be paid online.'
