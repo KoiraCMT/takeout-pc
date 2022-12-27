@@ -113,9 +113,9 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
                   <td colspan="1">
                     <div class="desc-item_container">
                       <span class="desc-item_label">
-                        {{ t('expected_delivery_time') }}:
+                        {{ t(order?.type === OrderType.Delivery ? 'expected_delivery_time' : 'take_time') }}:
                       </span>
-                      <span class="desc-item_content">
+                      <span class="desc-item_content" text-orange>
                         {{ order?.delivery_at }}
                       </span>
                     </div>

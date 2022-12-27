@@ -136,7 +136,7 @@ const handleCheckout = () => {
 const canCheckout = computed(() => {
   return placeOrderData.payment_method !== PaymentMethod.None
     && (
-      (cartStore.cart.type === OrderType.Delivery && startingPrice.value <= cartStore.cart.total)
+      (cartStore.cart.type === OrderType.Delivery && (startingPrice.value <= cartStore.cart.total || merchantStore.delivery!.delivery_surcharge > 0))
       || (cartStore.cart.type === OrderType.Collection && (merchantStore.delivery?.collection_charge ?? 0) <= cartStore.cart.total)
     )
 })
@@ -240,6 +240,13 @@ const startingCharge = computed(() => {
         </div>
       </div>
       <template v-if="cartStore.cart.type === OrderType.Delivery">
+        <template v-if="merchantStore.delivery?.delivery_surcharge > 0 && cartStore.cart.total < startingPrice">
+          <div flex w-60 justify-between>
+            <div v-t="'delivery_surcharge'" />
+            <div>{{ merchantStore.symbol + formatPrice(merchantStore.delivery?.delivery_surcharge) }}</div>
+          </div>
+        </template>
+
         <div v-if="distanceAndCharge !== null" flex justify-between w-60>
           <div v-t="'delivery_charge'" />
           <div v-if="!cartStore.isFreightFree">
@@ -289,6 +296,7 @@ const startingCharge = computed(() => {
         <div text-right color-red>
           {{ onlineMinimumChargeTip }}
         </div>
+        <div v-if="merchantStore.delivery?.delivery_surcharge > 0 && cartStore.cart.total < startingPrice" v-t="{ path: 'delivery_surcharge_tip', args: { money: merchantStore.symbol + formatPrice(merchantStore.delivery?.delivery_surcharge) } }" text-right text-red />
         <div flex flex-row-reverse mt-1>
           <va-button text-color="white" :disabled="!canCheckout || onlineMinimumChargeTip !== ''" :loading="checkoutLoading" @click="handleCheckout">
             {{ canCheckout ? t('checkout') : `${t('order_at_least')}  ${startingCharge}` }}
