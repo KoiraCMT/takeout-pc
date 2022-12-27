@@ -160,15 +160,17 @@ const startingCharge = computed(() => {
 <template>
   <div flex flex-col>
     <div style="width: 620px">
-      <va-tabs v-model="tabIndex" :hide-pagination="true">
+      <va-tabs v-model="tabIndex" :hide-pagination="true" mb-5="">
         <template #tabs>
           <va-tab
             v-if="merchantStore.merchant?.range_and_mode.mode !== MerchantSupportedMode.Collection"
+            text-5
           >
             {{ t('delivery') }}
           </va-tab>
           <va-tab
             v-if="merchantStore.merchant?.range_and_mode.mode !== MerchantSupportedMode.Delivery"
+            text-5
           >
             {{ t('collection') }}
           </va-tab>
