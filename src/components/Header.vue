@@ -40,7 +40,7 @@ const route = useRoute()
         {{ t('sales') }}
       </div>
     </div>
-    <div v-if="route.name === 'index'" flex items-center>
+    <div flex items-center>
       <va-badge :text="cartStore.cart.length ?? ''">
         <div i-carbon-shopping-cart cursor-pointer @click="handleShowCheckout" />
       </va-badge>

@@ -45,6 +45,6 @@ export function storeOrder(customerId: number, data: StoreOrder): Promise<{ id: 
   return http.post(`/order/${customerId}`, data)
 }
 
-export function showOrder(id: number): Promise<Order> {
+export function showOrder(id: number | string): Promise<Order> {
   return http.get(`/order/${id}`)
 }

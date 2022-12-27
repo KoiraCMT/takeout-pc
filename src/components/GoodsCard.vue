@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { formatPrice } from '~/apis/goods'
 import { useMerchantStore } from '~/store/merchant'
-import { MerchantType, OpenState, YesOrNo } from '~/apis/CommonEnum.js'
 import { useCartStore } from '~/store/cart'
 import type { CartItem } from '~/apis/cart'
 import { specificationLabel } from '~/utils/helper'

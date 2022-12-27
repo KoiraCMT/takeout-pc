@@ -1,0 +1,108 @@
+<script setup lang="ts">
+import { useRouteParams } from '@vueuse/router'
+import { useRequest } from 'vue-request'
+import { showOrder } from '~/apis/order'
+import { orderStatusLabel } from '~/uses/useLabel'
+import { promotionLabels, specificationLabel } from '~/utils/helper'
+import { useMerchantStore } from '~/store/merchant'
+import { formatPrice } from '~/apis/goods'
+
+const id = useRouteParams('id')
+const { data: order, loading } = useRequest(showOrder, {
+  defaultParams: [id.value as string],
+})
+const merchantStore = useMerchantStore()
+const promotions = computed(() => promotionLabels(order.value?.order_detail?.promotion_content ?? [], merchantStore.symbol))
+</script>
+
+<template>
+  <div v-if="!loading" mt-12="">
+    <h2 text-6 font-bold="">
+      {{ orderStatusLabel(order?.state) }}
+    </h2>
+    <div flex mt-6="" bg-white px-5="" py-10 class="order">
+      <div>
+        <div v-for="goods in order?.order_detail?.goods" :key="goods.id" flex mb-3="">
+          <va-image v-if="goods.thumb" :src="goods.thumb" class="goods-thumb" mr-2 contain>
+            <template #error>
+              <div i-carbon-no-image w-9 h-9 color-red />
+            </template>
+          </va-image>
+          <div flex flex-col justify-between flex-1>
+            <div>
+              <p>{{ goods.name }} <span v-if="goods.chinese">({{ goods.chinese }})</span> </p>
+              <p>{{ specificationLabel(goods) }}</p>
+              <div v-if="goods.is_discount" i-carbon-tag-group text-orange />
+            </div>
+            <div flex justify-between>
+              <span>{{ merchantStore.symbol + formatPrice(goods.price) }}</span>
+              <div>
+                X{{ goods.count }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div mt-10="">
+          <div v-for="(promotion, idx) in promotions" :key="idx" justify-between flex w-60 ml-auto>
+            <div>
+              {{ promotion[0] }}
+            </div>
+            <div>
+              {{ promotion[1] }}
+            </div>
+          </div>
+          <div
+            v-if="order && order?.order_detail && order?.order_detail?.service_charge > 0"
+            justify-between flex w-60 ml-auto
+          >
+            <div v-t="'service_money'" />
+            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.service_charge) }}</span>
+          </div>
+          <div
+            v-if="order && order?.order_detail && order?.order_detail?.packing_charge > 0"
+            justify-between flex w-60 ml-auto
+          >
+            <div v-t="'packing_charge'" />
+            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.packing_charge) }}</span>
+          </div>
+          <div
+            v-if="order && order?.order_detail && order?.order_detail?.delivery_surcharge > 0"
+            justify-between flex w-60 ml-auto
+          >
+            <div v-t="'delivery_surcharge'" />
+            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.delivery_surcharge) }}</span>
+          </div>
+          <div v-if="order && order?.order_detail && order?.type === 1" justify-between flex w-60 ml-auto>
+            <div v-t="'delivery_charge'" />
+            <div v-if="order?.order_detail && order?.order_detail?.discount_delivery_charge === 0">
+              {{ merchantStore.symbol + formatPrice(order?.order_detail?.delivery_charge) }}
+            </div>
+            <div v-else>
+              <del>{{ merchantStore.symbol + formatPrice(order?.order_detail?.delivery_charge) }}</del>
+              <span>{{ merchantStore.symbol }}0</span>
+            </div>
+          </div>
+          <div text-right>
+            <span v-t="'order_total'" />:
+            <span text-5 font-bold="">{{ merchantStore.symbol + formatPrice(order?.total) }}</span>
+          </div>
+        </div>
+      </div>
+      <va-divider vertical mx-5 />
+      <div>123</div>
+    </div>
+  </div>
+  <Loading :value="loading" />
+</template>
+
+<style scoped>
+.goods-thumb {
+  height: 120px;
+  border-radius: 5px;
+  width: 196px;
+}
+.order {
+  box-shadow: rgb(0 0 0 / 10%) 0 2px 12px 0;
+  border-radius: 15px;
+}
+</style>

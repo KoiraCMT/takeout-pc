@@ -63,6 +63,6 @@ watch(() => categoriesWithGoods.value, () => {
   margin-right: 10px;
 }
 .goods-container {
-  height: 400px;
+  height: 800px;
 }
 </style>
