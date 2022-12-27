@@ -209,7 +209,7 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
               <tbody>
                 <tr>
                   <td colspan="2">
-                    <div v-if="order?.type === OrderType.Delivery" class="desc-item_container" w-full="">
+                    <div class="desc-item_container" w-full="">
                       <span class="desc-item_label">
                         {{ t('note') }}:
                       </span>

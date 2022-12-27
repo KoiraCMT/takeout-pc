@@ -24,11 +24,6 @@ merchantStore.loadPaymentConfig()
 const customerStore = useCustomerStore()
 const appStore = useAppStore()
 const { isValidUKPostcode, formatUKPostcode } = usePostcode()
-const tabIndex = ref(!cartStore.cart?.type ? 0 : cartStore.cart.type - 1)
-watch(() => tabIndex.value, (val) => {
-  cartStore.cart.type = (val + 1) as OrderType
-  cartStore.all()
-})
 
 const addressRules = required(`${t('pleaseEnter')} ${t('address')}`)
 const postcodeRules = [(val: string) => isValidUKPostcode(val) || t('invalid_postcode')]
@@ -65,6 +60,12 @@ const placeOrderData = reactive<StoreOrder>({
   note: '',
   delivery_at: '',
   gift_index: 0,
+})
+const tabIndex = ref(!cartStore.cart?.type ? 0 : cartStore.cart.type - 1)
+watch(() => tabIndex.value, (val) => {
+  cartStore.cart.type = (val + 1) as OrderType
+  cartStore.all()
+  placeOrderData.type = (val + 1)
 })
 const noteLength = 100
 watch(() => placeOrderData.note, (val) => {
