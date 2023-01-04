@@ -29,20 +29,33 @@ watch(() => route.name, (val) => {
   if (val === 'success-id')
     cartStore.all()
 })
+const noticeBarText = computed(() => {
+  return merchantStore.merchant?.announcement.split('\n') ?? []
+})
 </script>
 
 <template>
-  <header flex justify-between text-black py-8>
+  <header flex justify-between text-black pt-8>
     <div text-gray-6>
       {{ merchantStore.merchant?.name }}
     </div>
-    <div flex-1 flex justify-center>
+    <div flex-1 flex justify-center items-center>
       <router-link to="/" mr-20 :style="{ color: route.name === 'index' ? 'var(--primary)' : '' }" hover-color-orange>
         {{ t('home') }}
       </router-link>
-      <div cursor-pointer>
+      <div v-if="noticeBarText.length > 0" cursor-pointer>
         {{ t('sales') }}
       </div>
+      <va-popover v-else color="primary" text-color="white">
+        <div cursor-pointer>
+          {{ t('sales') }}
+        </div>
+        <template #body>
+          <p v-for="(item, idx) in noticeBarText" :key="idx" text-center>
+            {{ item }}
+          </p>
+        </template>
+      </va-popover>
     </div>
     <div flex items-center>
       <va-badge :text="cartStore.cart.length ?? ''">
