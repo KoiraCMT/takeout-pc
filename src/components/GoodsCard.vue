@@ -56,8 +56,12 @@ watch(() => num.value, (newVal, oldVal) => {
       </template>
     </va-image>
     <div mt-1 flex items-center>
-      {{ goods.name }}
-      <div v-if="goods.is_discount" i-carbon-tag-group text-orange ml-1="" />
+      <div>
+        {{ goods.name }}
+      </div>
+      <div class="wh-20" ml-1>
+        <div v-if="goods.is_discount" i-carbon-tag-group text-orange />
+      </div>
     </div>
     <p v-if="merchantStore.merchant?.show_chinese && goods.chinese" mt-1>
       {{ goods.chinese }}
@@ -115,5 +119,9 @@ watch(() => num.value, (newVal, oldVal) => {
   height: 120px;
   border-radius: 5px;
   width: 196px;
+}
+.wh-20 {
+  width: 20px;
+  height: 20px;
 }
 </style>

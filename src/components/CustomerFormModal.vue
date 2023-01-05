@@ -3,14 +3,10 @@ import { useRequest } from 'vue-request'
 import { useCustomerStore } from '~/store/customer'
 import { required } from '~/utils/formRules'
 import { getOrCreateCustomer } from '~/apis/customer'
-const props = withDefaults(defineProps<{
-  modelValue: boolean
-}>(), {
-  modelValue: false,
-})
-const emit = defineEmits(['update:modelValue'])
-const visible = useVModel(props, 'modelValue', emit)
+import { useAppStore } from '~/store/app'
+
 const customerStore = useCustomerStore()
+const appStore = useAppStore()
 const { t } = useI18n()
 const form = ref()
 const { data, loading, run } = useRequest(getOrCreateCustomer, {
@@ -24,7 +20,7 @@ watch(() => data.value, (val) => {
 const handleSubmit = () => {
   if (form.value!.validate()) {
     run({ name: customerStore.customer.name, phone: customerStore.customer.phone })
-    visible.value = false
+    appStore.hiddenCustomerForm()
   }
 }
 
@@ -33,7 +29,7 @@ const phoneRules = required(`${t('pleaseEnter')} ${t('phone')}`)
 </script>
 
 <template>
-  <va-modal v-model="visible">
+  <va-modal v-model="appStore.customerFormVisible">
     <template #content>
       <div py-10 px-2>
         <h2 v-t="'customerFormTitle'" mb-6 class="title" />

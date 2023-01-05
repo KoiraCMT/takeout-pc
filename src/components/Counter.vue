@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useCustomerStore } from '~/store/customer'
+import { useAppStore } from '~/store/app'
 const props = defineProps<{
   modelValue: number
   max?: number
@@ -8,10 +9,10 @@ const emit = defineEmits(['update:modelValue'])
 const num = useVModel(props, 'modelValue', emit)
 
 const customerStore = useCustomerStore()
-const showCustomerForm = ref(false)
+const appStore = useAppStore()
 const add = () => {
   if (customerStore.customer.id === 0)
-    showCustomerForm.value = true
+    appStore.showCustomerForm()
   else
     num.value++
 }
@@ -35,7 +36,6 @@ const minus = () => {
       <div i-carbon-add />
     </button>
   </div>
-  <CustomerFormModal v-model="showCustomerForm" />
 </template>
 
 <style scoped>

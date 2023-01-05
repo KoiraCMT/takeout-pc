@@ -18,7 +18,6 @@ watch(() => customerStore.customer.id, (val) => {
 watch(() => merchantStore.merchant, (val) => {
   cartStore.setType(val)
 })
-const showCustomerForm = ref(false)
 const appStore = useAppStore()
 const handleShowCheckout = () => {
   if (cartStore.cart.length)
@@ -30,7 +29,7 @@ watch(() => route.name, (val) => {
     cartStore.all()
 })
 const noticeBarText = computed(() => {
-  return merchantStore.merchant?.announcement.split('\n') ?? []
+  return merchantStore.merchant?.announcement?.split('\n') ?? []
 })
 </script>
 
@@ -43,7 +42,7 @@ const noticeBarText = computed(() => {
       <router-link to="/" mr-20 :style="{ color: route.name === 'index' ? 'var(--primary)' : '' }" hover-color-orange>
         {{ t('home') }}
       </router-link>
-      <div v-if="noticeBarText.length > 0" cursor-pointer>
+      <div v-if="noticeBarText.length === 0" cursor-pointer>
         {{ t('sales') }}
       </div>
       <va-popover v-else color="primary" text-color="white">
@@ -61,12 +60,12 @@ const noticeBarText = computed(() => {
       <va-badge :text="cartStore.cart.length ?? ''">
         <div i-carbon-shopping-cart cursor-pointer @click="handleShowCheckout" />
       </va-badge>
-      <va-button round ml-6 px-4 text-color="white" @click="showCustomerForm = true">
+      <va-button round ml-6 px-4 text-color="white" @click="appStore.showCustomerForm">
         {{ customerStore.customer.id ? t('account') : t('login') }}
       </va-button>
     </div>
   </header>
-  <CustomerFormModal v-model="showCustomerForm" />
+  <CustomerFormModal />
   <Checkout />
 </template>
 
