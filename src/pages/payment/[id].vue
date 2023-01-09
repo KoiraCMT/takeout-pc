@@ -126,7 +126,7 @@ const jump = () => {
       {{ merchantStore.symbol + formatPrice(data.total) }}
     </p>
     <div>
-      <VueCountdown v-if="data.remain_seconds" v-slot="{ minutes, seconds }" class="payment_countdown" :time="data.remain_seconds * 1000" :transform="transformSlotProps" @end="showModal = true">
+      <VueCountdown v-if="data.remain_seconds !== 0" v-slot="{ minutes, seconds }" class="payment_countdown" :time="data.remain_seconds * 1000" :transform="transformSlotProps" @end="showModal = true">
         {{ `${t('payment_countdown')} ${minutes}: ${seconds}` }}
       </VueCountdown>
     </div>
