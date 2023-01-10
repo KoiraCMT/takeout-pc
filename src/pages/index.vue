@@ -22,6 +22,7 @@ watch(() => categoriesWithGoods.value, () => {
     initScroll(document.querySelectorAll('.menu-item'))
   })
 })
+const { height } = useWindowSize()
 </script>
 
 <template>
@@ -39,7 +40,7 @@ watch(() => categoriesWithGoods.value, () => {
       </div>
     </div>
 
-    <perfect-scrollbar v-if="categoriesWithGoods" vertical mt-5 class="goods-container">
+    <perfect-scrollbar v-if="categoriesWithGoods" vertical mt-5 :style="{ height: `${height - 68 - 96 - 64 - 20 - 278}px` }">
       <div flex flex-wrap style="padding-right: 10px">
         <GoodsCard v-for="item in categoriesWithGoods[menuIdx].goods" :key="item.id" :goods="item" class="goods-item" mb-5 />
       </div>
@@ -61,8 +62,5 @@ watch(() => categoriesWithGoods.value, () => {
 }
 .goods-item:nth-of-type(5n) {
   margin-right: 10px;
-}
-.goods-container {
-  height: 800px;
 }
 </style>

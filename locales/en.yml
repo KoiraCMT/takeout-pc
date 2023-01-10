@@ -15,6 +15,7 @@ login: Login
 account: Account
 item_in_total: 'There is 1 item in total | There are {count} items in total '
 empty: 'Empty'
+empty_cart: 'Are you sure to empty the shopping cart?'
 collection: 'Collection'
 delivery: 'Delivery'
 postcode: 'Postcode'

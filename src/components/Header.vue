@@ -20,7 +20,7 @@ watch(() => merchantStore.merchant, (val) => {
 })
 const appStore = useAppStore()
 const handleShowCheckout = () => {
-  if (cartStore.cart.length)
+  if (cartStore.cart.length && merchantStore.opening)
     appStore.showCart()
 }
 const route = useRoute()
@@ -57,7 +57,7 @@ const noticeBarText = computed(() => {
       </va-popover>
     </div>
     <div flex items-center>
-      <va-badge :text="cartStore.cart.length ?? ''">
+      <va-badge :text="merchantStore.opening && cartStore.cart.length ? cartStore.cart.length : ''">
         <div i-carbon-shopping-cart cursor-pointer @click="handleShowCheckout" />
       </va-badge>
       <va-button round ml-6 px-4 text-color="white" @click="appStore.showCustomerForm">

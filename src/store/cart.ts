@@ -55,7 +55,7 @@ export const useCartStore = defineStore('cart', () => {
   const all = () => getCart(customerStore.customer.phone, cart.value.type).then(res => setCart(res))
 
   const setType = (merchant: Merchant | null) => {
-    cart.value.type = merchant?.range_and_mode.mode === MerchantSupportedMode.Collection ? OrderType.Collection : OrderType.Delivery
+    cart.value.type = merchant?.range_and_mode?.mode === MerchantSupportedMode.Collection ? OrderType.Collection : OrderType.Delivery
   }
 
   const isFreightFree = computed(() => {
