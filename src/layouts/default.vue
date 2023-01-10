@@ -1,15 +1,22 @@
 <template>
-  <main class="h-full flex flex-col">
-    <div class="flex-col flex h-full my-w mx-auto">
+  <main>
+    <div class="my-w mx-auto content">
       <Header />
-      <div class="flex-1">
+      <div>
         <RouterView />
       </div>
     </div>
-    <Footer />
   </main>
+  <Footer />
 </template>
 
 <style scoped>
-
+main {
+  min-height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+.content {
+  padding-bottom: 278px;
+}
 </style>

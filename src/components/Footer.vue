@@ -81,5 +81,6 @@ const merchantStore = useMerchantStore()
 footer {
   background-color: #3B1B07;
   color: white;
+  margin-top: -278px;
 }
 </style>
