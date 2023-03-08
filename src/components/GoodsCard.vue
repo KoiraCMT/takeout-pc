@@ -79,7 +79,7 @@ watch(() => num.value, (newVal, oldVal) => {
     </div>
   </div>
   <div v-else flex px-3>
-    <va-image v-if="merchantStore.merchant?.show_img" :src="goods.thumb" class="goods-thumb" mr-2 contain>
+    <va-image v-if="merchantStore.merchant?.show_img && goods.thumb" :src="goods.thumb" class="goods-thumb" mr-2 contain>
       <template #error>
         <div i-carbon-no-image w-9 h-9 color-red />
       </template>
