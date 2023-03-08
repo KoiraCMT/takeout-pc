@@ -55,7 +55,7 @@ watch(() => num.value, (newVal, oldVal) => {
         <div i-carbon-no-image w-9 h-9 color-red />
       </template>
     </va-image>
-    <div mt-1 flex items-center>
+    <div mt-1 flex items-center justify-center>
       <div>
         {{ goods.name }}
       </div>
