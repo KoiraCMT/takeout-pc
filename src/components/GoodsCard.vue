@@ -50,7 +50,7 @@ watch(() => num.value, (newVal, oldVal) => {
 
 <template>
   <div v-if="type === 'list'" class="goods-item" px-3 py-5 flex flex-col>
-    <va-image v-if="merchantStore.merchant?.show_img" :src="goods.thumb" class="goods-thumb" contain>
+    <va-image v-if="merchantStore.merchant?.show_img && goods.thumb" :src="goods.thumb" class="goods-thumb" contain>
       <template #error>
         <div i-carbon-no-image w-9 h-9 color-red />
       </template>
