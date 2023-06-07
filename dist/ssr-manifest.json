@@ -1505,6 +1505,42 @@
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
+  "\u0000/Users/echochiang/code/takeout_pc/node_modules/.pnpm/lodash@4.17.21/node_modules/lodash/lodash.js?commonjs-module": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "node_modules/.pnpm/lodash@4.17.21/node_modules/lodash/lodash.js": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/apis/goods.ts": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/utils/helper.ts": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/apis/specification.ts": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/apis/cart.ts": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
   "src/apis/customer.ts": [
     "/assets/MaterialIcons-Regular.e69d687a.eot",
     "/assets/MaterialIcons-Regular.5743ed3d.woff2",
@@ -1512,6 +1548,30 @@
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
   "src/store/customer.ts": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/store/cart.ts": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/components/Specification.vue?vue&type=script&setup=true&lang.ts": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/components/Specification.vue?vue&type=style&index=0&scoped=dbe20573&lang.css": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
+  "src/components/Specification.vue": [
     "/assets/MaterialIcons-Regular.e69d687a.eot",
     "/assets/MaterialIcons-Regular.5743ed3d.woff2",
     "/assets/MaterialIcons-Regular.11ec382a.woff",
@@ -1529,49 +1589,13 @@
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
-  "src/components/Counter.vue?vue&type=style&index=0&scoped=8e8dd991&lang.css": [
-    "/assets/MaterialIcons-Regular.e69d687a.eot",
-    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
-    "/assets/MaterialIcons-Regular.11ec382a.woff",
-    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
-  ],
-  "src/components/Counter.vue": [
-    "/assets/MaterialIcons-Regular.e69d687a.eot",
-    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
-    "/assets/MaterialIcons-Regular.11ec382a.woff",
-    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
-  ],
-  "src/apis/goods.ts": [
-    "/assets/MaterialIcons-Regular.e69d687a.eot",
-    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
-    "/assets/MaterialIcons-Regular.11ec382a.woff",
-    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
-  ],
-  "src/apis/cart.ts": [
-    "/assets/MaterialIcons-Regular.e69d687a.eot",
-    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
-    "/assets/MaterialIcons-Regular.11ec382a.woff",
-    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
-  ],
-  "src/store/cart.ts": [
-    "/assets/MaterialIcons-Regular.e69d687a.eot",
-    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
-    "/assets/MaterialIcons-Regular.11ec382a.woff",
-    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
-  ],
-  "src/utils/helper.ts": [
-    "/assets/MaterialIcons-Regular.e69d687a.eot",
-    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
-    "/assets/MaterialIcons-Regular.11ec382a.woff",
-    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
-  ],
   "src/components/GoodsCard.vue?vue&type=script&setup=true&lang.ts": [
     "/assets/MaterialIcons-Regular.e69d687a.eot",
     "/assets/MaterialIcons-Regular.5743ed3d.woff2",
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
-  "src/components/GoodsCard.vue?vue&type=style&index=0&scoped=82a70ece&lang.css": [
+  "src/components/GoodsCard.vue?vue&type=style&index=0&scoped=d1912854&lang.css": [
     "/assets/MaterialIcons-Regular.e69d687a.eot",
     "/assets/MaterialIcons-Regular.5743ed3d.woff2",
     "/assets/MaterialIcons-Regular.11ec382a.woff",
@@ -1799,96 +1823,96 @@
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
-  "assets/app.bf3830e0.js-unocss-hash.css": [
+  "assets/app.6204e60d.js-unocss-hash.css": [
     "/assets/MaterialIcons-Regular.e69d687a.eot",
     "/assets/MaterialIcons-Regular.5743ed3d.woff2",
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
   "src/layouts/404.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/404.b9730dd1.js"
+    "/assets/404.b9119557.js"
   ],
   "src/layouts/404.vue": [
-    "/assets/404.b9730dd1.js"
+    "/assets/404.b9119557.js"
   ],
   "src/pages/README.md": [
     "/assets/README.e7255ded.js"
   ],
   "src/pages/[...all].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_...all_.75b6e27b.js"
+    "/assets/_...all_.9dbc6d04.js"
   ],
   "../../../../@vite-plugin-pages/route-block": [
-    "/assets/_...all_.75b6e27b.js"
+    "/assets/_...all_.9dbc6d04.js"
   ],
   "src/pages/[...all].vue": [
-    "/assets/_...all_.75b6e27b.js"
+    "/assets/_...all_.9dbc6d04.js"
   ],
   "src/uses/useLabel.ts": [
-    "/assets/_id_.4cde8f90.js",
+    "/assets/_id_.0e5af446.js",
     "/assets/_id_.a69d7faa.css"
   ],
   "src/pages/order/[id].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_id_.4cde8f90.js",
+    "/assets/_id_.0e5af446.js",
     "/assets/_id_.a69d7faa.css"
   ],
   "src/pages/order/[id].vue?vue&type=style&index=0&scoped=94771274&lang.css": [
-    "/assets/_id_.4cde8f90.js",
+    "/assets/_id_.0e5af446.js",
     "/assets/_id_.a69d7faa.css"
   ],
   "src/pages/order/[id].vue": [
-    "/assets/_id_.4cde8f90.js",
+    "/assets/_id_.0e5af446.js",
     "/assets/_id_.a69d7faa.css"
   ],
   "node_modules/.pnpm/@vueuse+router@9.9.0_c7eza3xvlyb4mo6qeit5ggeo6u/node_modules/@vueuse/router/index.mjs": [
-    "/assets/index.6a73f3eb.js"
+    "/assets/index.28350177.js"
   ],
   "../../../../visa.png": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "../../../../mastercard.png": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "../../../../jcb.png": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "../../../../am-ex.png": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "node_modules/.pnpm/vue-stripe-js@1.0.1/node_modules/vue-stripe-js/dist/vue-stripe.es.js": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "node_modules/.pnpm/@chenfengyuan+vue-countdown@2.1.0_vue@3.2.40/node_modules/@chenfengyuan/vue-countdown/dist/vue-countdown.esm.js": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "src/apis/payment.ts": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "src/pages/payment/[id].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "src/pages/payment/[id].vue?vue&type=style&index=0&scoped=ff3ea9c0&lang.css": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "src/pages/payment/[id].vue": [
-    "/assets/_id_.a1f3e6bf.js",
+    "/assets/_id_.b4255a5a.js",
     "/assets/_id_.4cf73cd2.css"
   ],
   "../../../../success.png": [
-    "/assets/_id_.2bafebe0.js"
+    "/assets/_id_.591ce47e.js"
   ],
   "src/pages/success/[id].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_id_.2bafebe0.js"
+    "/assets/_id_.591ce47e.js"
   ],
   "src/pages/success/[id].vue": [
-    "/assets/_id_.2bafebe0.js"
+    "/assets/_id_.591ce47e.js"
   ]
 }

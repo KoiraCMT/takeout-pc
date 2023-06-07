@@ -39,27 +39,5 @@ const minus = () => {
 </template>
 
 <style scoped>
-.my-btn {
-  background-color: var(--primary);
-  min-width: 22px;
-  min-height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  border-radius: 5px;
-}
-.my-btn.gray {
-  background-color: #ccc;
-}
-.my-btn.gray:hover {
-  box-shadow: 0 3px 12px 0 rgba(0, 0, 0, 0.2);
-}
-.my-btn:hover {
-  box-shadow: 0 3px 12px 0 rgba(255, 122, 24, 0.4);
-}
-.num-label {
-  width: 30px;
-  text-align: center;
-}
+
 </style>

@@ -1,5 +1,6 @@
 import type { CartItem } from '~/apis/cart'
 import type { PromotionWithType } from '~/apis/promotion'
+import type { SpecificationOption } from '~/apis/goods'
 import { formatPrice } from '~/apis/goods'
 
 export const specificationLabel = (cart: CartItem) => {
@@ -39,4 +40,16 @@ export const promotionLabels = (
     }
   }
   return labels
+}
+
+export const formatNeedSelectedLabel = (option: SpecificationOption) => {
+  const { t } = useI18n()
+  if (option.compare === '=')
+    return t('equal_select', { count: option.count })
+
+  if (option.compare === '>')
+    return t('mt_select', { count: option.count })
+
+  if (option.compare === '<')
+    return t('lt_select', { count: option.count })
 }

@@ -7,14 +7,8 @@ import { useIndexScroll } from '~/uses/pages'
 useTitle('Index')
 
 const { t } = useI18n()
-const { data, loading } = useRequest<CategoryWithGoods[]>(getGoods)
-// 过滤规格和套餐商品
-const categoriesWithGoods = computed(() => {
-  return data.value?.map((it) => {
-    it.goods = it.goods.filter(item => item.specification_id === 0)
-    return it
-  }).filter(item => item.goods.length > 0)
-})
+const { data: categoriesWithGoods, loading } = useRequest<CategoryWithGoods[]>(getGoods)
+
 const { menuWrapper, initScroll, menuIdx } = useIndexScroll()
 
 watch(() => categoriesWithGoods.value, () => {

@@ -16,8 +16,14 @@ const merchantStore = useMerchantStore()
 const price = formatPrice(props.goods.price)
 
 const cartItem = computed<CartItem | null>(() => {
+  const ka: string[] = [props.goods.id.toString()]
+  Object.keys(props.goods.specification_option_ids ?? {}).forEach((k) => {
+    const kn = Number(k)
+    ka.push(props.goods.specification_option_ids[kn].join('-'))
+  })
+  const key = ka.join('-')
   for (const k in cartStore.cart.goods) {
-    if (k.split('-')[0] === props.goods.id.toString())
+    if (k === key)
       return cartStore.cart.goods[k]
   }
   return null
@@ -27,6 +33,16 @@ watch(() => cartItem.value?.count, (val) => {
   if (val === num.value || (!val || val - num.value > 1))
     num.value = val ?? 0
 })
+
+const specificationCount = computed(() => {
+  let count = 0
+  for (const k in cartStore.cart.goods) {
+    if (k.split('-')[0] === props.goods.id.toString())
+      count += cartStore.cart.goods[k].count
+  }
+  return count ?? null
+})
+
 const loading = ref(false)
 watch(() => num.value, (newVal, oldVal) => {
   const goodsForm = {
@@ -46,6 +62,7 @@ watch(() => num.value, (newVal, oldVal) => {
       .finally(() => loading.value = false)
   }
 })
+const modalVisible = ref(false)
 </script>
 
 <template>
@@ -72,9 +89,17 @@ watch(() => num.value, (newVal, oldVal) => {
 
     <div mt-auto flex justify-between items-center>
       <span>{{ merchantStore.symbol + price }}</span>
-      <div v-if="merchantStore.opening">
+      <div v-if="merchantStore.opening && goods.specification_id === 0">
         <Counter v-if="!loading" v-model="num" />
         <Loader v-else size="20px" />
+      </div>
+      <div v-else pt-1>
+        <va-badge
+          :text="specificationCount"
+        >
+          <div i-carbon-shopping-bag style="font-size: 19px" @click="modalVisible = true" />
+        </va-badge>
+        <Specification v-model:show="modalVisible" :goods="goods" />
       </div>
     </div>
   </div>
