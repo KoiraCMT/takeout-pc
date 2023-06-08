@@ -130,27 +130,27 @@ const cartItem = computed(() => {
   }
   return null
 })
-
+const optionLoading = ref(false)
 const addToCart = throttle(async () => {
-  loading.value = true
+  optionLoading.value = true
   await cartStore.add({
     id: props.goods.id,
     category_id: props.goods.category_id,
     specification_id: props.goods.specification_id,
     specification_option_ids: filterOptionIds.value,
   })
-  loading.value = false
+  optionLoading.value = false
 }, 500)
 
 const removeFromCart = throttle(async () => {
-  loading.value = true
+  optionLoading.value = true
   await cartStore.minus({
     id: props.goods.id,
     category_id: props.goods.category_id,
     specification_id: props.goods.specification_id,
     specification_option_ids: filterOptionIds.value,
   })
-  loading.value = false
+  optionLoading.value = false
 }, 500)
 </script>
 
@@ -158,8 +158,11 @@ const removeFromCart = throttle(async () => {
   <va-modal v-model="show" max-width="800px">
     <template #content>
       <div v-if="!loading">
-        <div>
-          {{ goods.name + (merchantStore.merchant?.show_chinese && goods.chinese ? ` ${goods.chinese}` : '') }}
+        <div flex justify-between items-center>
+          <div>
+            {{ goods.name + (merchantStore.merchant?.show_chinese && goods.chinese ? ` ${goods.chinese}` : '') }}
+          </div>
+          <div i-carbon-close class="close-btn" @click="show = false" />
         </div>
         <va-divider />
         <ul>
@@ -194,7 +197,7 @@ const removeFromCart = throttle(async () => {
               {{ merchantStore.merchant?.local.symbol + (total / 100).toFixed(2) }}
             </span>
           </div>
-          <div flex items-center>
+          <div v-if="!optionLoading" flex items-center>
             <template v-if="isExistInCart">
               <button class="my-btn gray" @click="removeFromCart">
                 <div i-carbon-subtract />
@@ -209,6 +212,7 @@ const removeFromCart = throttle(async () => {
               <div i-carbon-add />
             </button>
           </div>
+          <Loader v-else size="20px" />
         </div>
       </div>
       <div v-else flex justify-center>
@@ -236,5 +240,14 @@ const removeFromCart = throttle(async () => {
 .specification-option-item.disabled {
   color: #999;
   background: white;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 20px;
+  color: #999;
+}
+.close-btn:hover {
+  color: var(--primary);
 }
 </style>
