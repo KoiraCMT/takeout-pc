@@ -24,10 +24,7 @@ const cartStore = useCartStore()
 const { data: specifications, loading, run } = useRequest<SpecificationOption[]>(getSpecification, {
   manual: true,
 })
-watch(() => props.show, () => {
-  if (props.show)
-    run(props.goods.specification_id)
-})
+
 const tabs = computed(() => {
   return specifications.value ? specifications.value.map(it => it.name) : []
 })
@@ -49,7 +46,14 @@ const total = computed(() => props.goods.price
     return prev + it.price * it.count
   }, 0),
 )
-
+watch(() => props.show, () => {
+  if (props.show) { run(props.goods.specification_id) }
+  else {
+    active.value = 0
+    idCount.value = {}
+    selectedContent.value = []
+  }
+})
 const formatSelectedContent = () => {
   selectedContent.value = []
   const val = idCount.value
