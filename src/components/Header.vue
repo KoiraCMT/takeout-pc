@@ -42,6 +42,9 @@ const noticeBarText = computed(() => {
       <router-link to="/" mr-20 :style="{ color: route.name === 'index' ? 'var(--primary)' : '' }" hover-color-orange>
         {{ t('home') }}
       </router-link>
+      <router-link to="/orders" mr-20 :style="{ color: route.name === 'orders' ? 'var(--primary)' : '' }" hover-color-orange>
+        {{ t('orders') }}
+      </router-link>
       <div v-if="noticeBarText.length === 0" cursor-pointer>
         {{ t('sales') }}
       </div>

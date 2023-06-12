@@ -15,7 +15,6 @@ declare module '@vue/runtime-core' {
     Header: typeof import('./components/Header.vue')['default']
     Loader: typeof import('./components/Loader.vue')['default']
     Loading: typeof import('./components/Loading.vue')['default']
-    Meail: typeof import('./components/Meail.vue')['default']
     Meal: typeof import('./components/Meal.vue')['default']
     PlaceOrder: typeof import('./components/PlaceOrder.vue')['default']
     README: typeof import('./components/README.md')['default']

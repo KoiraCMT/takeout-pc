@@ -11,6 +11,8 @@ const http = axios.create({
 // response interceptor
 http.interceptors.response.use(
   (response) => {
+    if (response.data.meta)
+      return response.data
     return response.data.data
   },
   (error) => {

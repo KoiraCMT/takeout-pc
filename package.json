@@ -17,6 +17,8 @@
   "dependencies": {
     "@better-scroll/core": "^2.5.0",
     "@better-scroll/mouse-wheel": "^2.5.0",
+    "@better-scroll/observe-dom": "^2.5.1",
+    "@better-scroll/pull-up": "^2.5.1",
     "@better-scroll/scroll-bar": "^2.5.0",
     "@chenfengyuan/vue-countdown": "2",
     "@stripe/stripe-js": "^1.46.0",

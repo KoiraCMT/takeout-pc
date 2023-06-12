@@ -3,6 +3,7 @@ import http from '~/utils/http'
 import type { Customer } from '~/apis/customer'
 import type { PromotionWithType } from '~/apis/promotion'
 import type { CartItem } from '~/apis/cart'
+import type { ResponsePage } from '~/apis/Response'
 
 export interface StoreOrder {
   type: OrderType
@@ -47,4 +48,31 @@ export function storeOrder(customerId: number, data: StoreOrder): Promise<{ id: 
 
 export function showOrder(id: number | string): Promise<Order> {
   return http.get(`/order/${id}`)
+}
+export interface OrderItem {
+  id: number
+  merchant_name: string
+  merchant_logo: string
+  total: number
+  state: OrderState
+  order_detail: {
+    id: number
+    order_id: number
+    goods: CartItem[]
+  }
+
+  created_at: string
+}
+
+export enum ShowOrderState {
+  Closed = -1,
+  Submitted = 0,
+  Waiting,
+  Received,
+  Refund,
+  Completed,
+}
+
+export function getOrders(id: number, params: { state: number; page: number }): Promise<ResponsePage<OrderItem[]>> {
+  return http.get(`/orders/${id}`, { params })
 }
