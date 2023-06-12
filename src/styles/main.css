@@ -3,6 +3,8 @@
   --primary: #ff7a18;
   --primary-second: #f04206;
   --va-button-font-weight: normal;
+  --disabled-color: linear-gradient(to right, #ccc, #666);
+  --van-primary-color: linear-gradient(to right, var(--primary), var(--primary-second));
 }
 
 html,

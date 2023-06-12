@@ -4,6 +4,7 @@ import { useMerchantStore } from '~/store/merchant'
 import { useCartStore } from '~/store/cart'
 import type { CartItem } from '~/apis/cart'
 import { specificationLabel } from '~/utils/helper'
+import Meal from '~/components/Meal.vue'
 
 const props = withDefaults(defineProps<{
   goods: CartItem
@@ -97,9 +98,10 @@ const modalVisible = ref(false)
         <va-badge
           :text="specificationCount"
         >
-          <div i-carbon-shopping-bag style="font-size: 19px" @click="modalVisible = true" />
+          <div i-carbon-shopping-bag style="font-size: 19px;color: var(--primary)" @click="modalVisible = true" />
         </va-badge>
-        <Specification v-model:show="modalVisible" :goods="goods" />
+        <Specification v-if="goods.specification.type === 0" v-model:show="modalVisible" :goods="goods" />
+        <Meal v-if="goods.specification.type === 1" v-model:show="modalVisible" :goods="goods" />
       </div>
     </div>
   </div>

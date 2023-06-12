@@ -1,7 +1,7 @@
 import type { CartItem } from '~/apis/cart'
 import type { PromotionWithType } from '~/apis/promotion'
 import type { SpecificationOption } from '~/apis/goods'
-import { formatPrice } from '~/apis/goods'
+import { useMerchantStore } from '~/store/merchant'
 
 export const specificationLabel = (cart: CartItem) => {
   if (cart.specifications) {
@@ -52,4 +52,15 @@ export const formatNeedSelectedLabel = (option: SpecificationOption) => {
 
   if (option.compare === '<')
     return t('lt_select', { count: option.count })
+}
+
+export const formatPrice = (price: number, fractionDigits = 2) => {
+  return (price / 100).toFixed(fractionDigits)
+}
+
+let symbol = ''
+export const symbolWithPrice = (price: number, fractionDigits = 2) => {
+  if (!symbol)
+    symbol = useMerchantStore().merchant?.local.symbol ?? ''
+  return `${symbol}${formatPrice(price, fractionDigits)}`
 }
