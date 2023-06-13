@@ -3,6 +3,7 @@ import { nextTick } from 'vue'
 import BScroll from '@better-scroll/core'
 import Pullup from '@better-scroll/pull-up'
 import ObserveDOM from '@better-scroll/observe-dom'
+import ScrollBar from '@better-scroll/scroll-bar'
 import { symbolWithPrice } from '~/utils/helper'
 import type { OrderItem } from '~/apis/order'
 import { ShowOrderState, getOrders } from '~/apis/order'
@@ -10,6 +11,7 @@ import type { Meta } from '~/apis/Response'
 import { useMerchantStore } from '~/store/merchant'
 BScroll.use(Pullup)
 BScroll.use(ObserveDOM)
+BScroll.use(ScrollBar)
 
 const { t } = useI18n()
 useTitle(t('orders'))
@@ -71,6 +73,8 @@ function initListScroll() {
     preventDefault: false,
     pullUpLoad: true,
     observeDOM: true,
+    scrollY: true,
+    scrollbar: true,
   })
   listScroll.on('pullingUp', onLoad)
 }
@@ -132,39 +136,42 @@ const count = (order: OrderItem) => {
           <router-link :to="{ path: `/order/${item.id}` }">
             <div flex justify-between>
               <span>{{ item.created_at }}</span>
-              <span>{{ ShowOrderState[item.state] }}</span>
-            </div>
-            <va-divider />
-            <div flex justify-between>
-              <div :content="content = formatItem(item)" flex>
-                <template v-if="content.type === 1">
-                  <img v-if="content.thumb" :src="content.thumb" class="list-thumb">
-                  <div class="order-cart-item-info">
-                    {{ content.name }}
-                  </div>
-                </template>
-                <template v-else-if="content.type === 2">
-                  <img
-                    v-for="thumb in content.thumbs"
-                    :key="thumb"
-                    :src="thumb"
-                    class="list-thumb"
-                  >
-                </template>
-                <template v-else-if="content.type === 3">
-                  <div class="f-1 order-cart-item-info">
-                    {{ content.names }}
-                  </div>
-                </template>
-              </div>
-              <div class="amount-count" text-right>
-                <div color-black>
-                  {{ symbolWithPrice(item.total) }}
-                </div>
-                <small v-t="{ path: 'total_of', args: { count: count(item) } }" />
-              </div>
+              <span flex items-center>
+                {{ ShowOrderState[item.state] }}
+                <div i-carbon-chevron-right />
+              </span>
             </div>
           </router-link>
+          <va-divider />
+          <div flex justify-between>
+            <div :content="content = formatItem(item)" flex>
+              <template v-if="content.type === 1">
+                <img v-if="content.thumb" :src="content.thumb" class="list-thumb">
+                <div class="order-cart-item-info">
+                  {{ content.name }}
+                </div>
+              </template>
+              <template v-else-if="content.type === 2">
+                <img
+                  v-for="thumb in content.thumbs"
+                  :key="thumb"
+                  :src="thumb"
+                  class="list-thumb"
+                >
+              </template>
+              <template v-else-if="content.type === 3">
+                <div class="f-1 order-cart-item-info">
+                  {{ content.names }}
+                </div>
+              </template>
+            </div>
+            <div class="amount-count" text-right>
+              <div color-black>
+                {{ symbolWithPrice(item.total) }}
+              </div>
+              <small v-t="{ path: 'total_of', args: { count: count(item) } }" />
+            </div>
+          </div>
         </li>
         <li text-center color-gray>
           <div v-if="loading" flex justify-center>
