@@ -3,7 +3,6 @@ import { nextTick } from 'vue'
 import BScroll from '@better-scroll/core'
 import Pullup from '@better-scroll/pull-up'
 import ObserveDOM from '@better-scroll/observe-dom'
-import ScrollBar from '@better-scroll/scroll-bar'
 import { symbolWithPrice } from '~/utils/helper'
 import type { OrderItem } from '~/apis/order'
 import { ShowOrderState, getOrders } from '~/apis/order'
@@ -11,7 +10,6 @@ import type { Meta } from '~/apis/Response'
 import { useMerchantStore } from '~/store/merchant'
 BScroll.use(Pullup)
 BScroll.use(ObserveDOM)
-BScroll.use(ScrollBar)
 
 const { t } = useI18n()
 useTitle(t('orders'))
@@ -73,8 +71,6 @@ function initListScroll() {
     preventDefault: false,
     pullUpLoad: true,
     observeDOM: true,
-    scrollY: true,
-    scrollbar: true,
   })
   listScroll.on('pullingUp', onLoad)
 }
