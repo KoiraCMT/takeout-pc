@@ -90,19 +90,21 @@ const modalVisible = ref(false)
 
     <div mt-auto flex justify-between items-center>
       <span>{{ merchantStore.symbol + price }}</span>
-      <div v-if="merchantStore.opening && goods.specification_id === 0">
-        <Counter v-if="!loading" v-model="num" />
-        <Loader v-else size="20px" />
-      </div>
-      <div v-else pt-1>
-        <va-badge
-          :text="specificationCount"
-        >
-          <div i-carbon-shopping-bag style="font-size: 19px;color: var(--primary)" @click="modalVisible = true" />
-        </va-badge>
-        <Specification v-if="goods.specification.type === 0" v-model:show="modalVisible" :goods="goods" />
-        <Meal v-if="goods.specification.type === 1" v-model:show="modalVisible" :goods="goods" />
-      </div>
+      <template v-if="merchantStore.opening">
+        <div v-if="merchantStore.opening && goods.specification_id === 0">
+          <Counter v-if="!loading" v-model="num" />
+          <Loader v-else size="20px" />
+        </div>
+        <div v-else pt-1>
+          <va-badge
+            :text="specificationCount"
+          >
+            <div i-carbon-shopping-bag style="font-size: 19px;color: var(--primary)" @click="modalVisible = true" />
+          </va-badge>
+          <Specification v-if="goods.specification.type === 0" v-model:show="modalVisible" :goods="goods" />
+          <Meal v-if="goods.specification.type === 1" v-model:show="modalVisible" :goods="goods" />
+        </div>
+      </template>
     </div>
   </div>
   <div v-else flex px-3>

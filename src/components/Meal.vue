@@ -7,6 +7,7 @@ import { useMerchantStore } from '~/store/merchant'
 import { useCartStore } from '~/store/cart'
 import type { SpecificationOption } from '~/apis/goods'
 import { getSpecification } from '~/apis/specification'
+import { useCustomerStore } from '~/store/customer'
 
 const props = withDefaults(defineProps<{
   goods: CartItem
@@ -169,7 +170,15 @@ const convertIdCount = (): Record<number, number[]> => {
   }
   return tmp
 }
+const customerStore = useCustomerStore()
+const appStore = useAppStore()
 const addToCart = throttle(async () => {
+  if (customerStore.customer.id === 0) {
+    show.value = false
+    appStore.showCustomerForm()
+    return
+  }
+
   const optionIds = convertIdCount()
   await cartStore.add({
     id: props.goods.id,

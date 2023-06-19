@@ -7,6 +7,8 @@ import { useMerchantStore } from '~/store/merchant'
 import type { SpecificationContent, SpecificationOption } from '~/apis/goods'
 import { getSpecification } from '~/apis/specification'
 import { useCartStore } from '~/store/cart'
+import { useCustomerStore } from '~/store/customer'
+import { useAppStore } from '~/store/app'
 
 const props = withDefaults(defineProps<{
   goods: CartItem
@@ -19,6 +21,7 @@ const show = useVModel(props, 'show', emit)
 
 const { t } = useI18n()
 const merchantStore = useMerchantStore()
+const customerStore = useCustomerStore()
 const cartStore = useCartStore()
 
 const { data: specificationOptions, loading, run } = useRequest<SpecificationOption[]>(getSpecification, {
@@ -131,7 +134,15 @@ const cartItem = computed(() => {
   return null
 })
 const optionLoading = ref(false)
+const appStore = useAppStore()
+
 const addToCart = throttle(async () => {
+  if (customerStore.customer.id === 0) {
+    show.value = false
+    appStore.showCustomerForm()
+    return
+  }
+
   optionLoading.value = true
   await cartStore.add({
     id: props.goods.id,
