@@ -28,9 +28,6 @@ watch(() => route.name, (val) => {
   if (val === 'success-id')
     cartStore.all()
 })
-const noticeBarText = computed(() => {
-  return merchantStore.merchant?.announcement?.split('\n') ?? []
-})
 </script>
 
 <template>
@@ -46,7 +43,7 @@ const noticeBarText = computed(() => {
         {{ t('orders') }}
       </router-link>
       <router-link
-        v-if="noticeBarText.length > 0"
+        v-if="merchantStore.merchant?.announcement"
         :style="{ color: route.name === 'sales' ? 'var(--primary)' : '' }"
         to="/sales"
         hover-color-orange
