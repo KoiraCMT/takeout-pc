@@ -44,11 +44,11 @@ watch(() => route.name, (val) => {
       </router-link>
       <router-link
         v-if="merchantStore.merchant?.announcement"
-        :style="{ color: route.name === 'sales' ? 'var(--primary)' : '' }"
-        to="/sales"
+        :style="{ color: route.name === 'notes' ? 'var(--primary)' : '' }"
+        to="/notes"
         hover-color-orange
       >
-        {{ t('sales') }}
+        {{ t('notes') }}
       </router-link>
       <!--      <va-popover v-else color="primary" text-color="white"> -->
       <!--        <div cursor-pointer> -->
