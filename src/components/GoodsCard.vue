@@ -74,8 +74,9 @@ const modalVisible = ref(false)
       </template>
     </va-image>
     <div mt-1 flex items-center justify-center>
-      <div>
-        {{ goods.name }}
+      <div flex items-center>
+        <img v-if="goods.icon" :src="`/icons/${goods.icon}.svg`" width="30">
+        <span>{{ goods.name }}</span>
       </div>
       <div class="wh-20" ml-1>
         <div v-if="goods.is_discount" i-carbon-tag-group text-orange />
@@ -115,7 +116,11 @@ const modalVisible = ref(false)
     </va-image>
     <div flex flex-col justify-between flex-1>
       <div>
-        <p>{{ goods.name }} <span v-if="merchantStore.merchant?.show_chinese && goods.chinese">({{ goods.chinese }})</span> </p>
+        <div flex items-center>
+          <img v-if="goods.icon" :src="`/icons/${goods.icon}.svg`" width="30">
+          <span>{{ goods.name }}</span>
+          <span v-if="merchantStore.merchant?.show_chinese && goods.chinese">({{ goods.chinese }})</span>
+        </div>
         <p>{{ specificationLabel(goods) }}</p>
         <div v-if="goods.is_discount" i-carbon-tag-group text-orange />
       </div>

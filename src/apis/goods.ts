@@ -15,6 +15,7 @@ export interface Goods {
   maximum: number
   minimum: number
   chinese: string
+  icon: string
 }
 
 export interface Specification {
