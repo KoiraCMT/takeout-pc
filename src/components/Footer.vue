@@ -1,15 +1,9 @@
 <script setup lang="ts">
-// const { t, availableLocales, locale } = useI18n()
-//
-// const toggleLocales = () => {
-//   // change to some real logic
-//   const locales = availableLocales
-//   locale.value = locales[(locales.indexOf(locale.value) + 1) % locales.length]
-// }
 import { DayOfWeek } from '~/apis/CommonEnum'
 import { useMerchantStore } from '~/store/merchant'
 
 const merchantStore = useMerchantStore()
+const active = ref(0)
 </script>
 
 <template>
@@ -33,6 +27,13 @@ const merchantStore = useMerchantStore()
       </div>
       <div>
         <h2 v-t="'opening_hours'" color-orange text-5 mb-4 />
+        <va-tabs v-model="active">
+          <template #tabs>
+            <va-tab v-for="it in ['delivery', 'collection']" :key="it">
+              {{ it }}
+            </va-tab>
+          </template>
+        </va-tabs>
         <div mb-4>
           <div v-for="item in merchantStore.merchant?.opening_hour_with_delivery_mode" :key="item.day" flex>
             <div w-40>
@@ -43,7 +44,7 @@ const merchantStore = useMerchantStore()
                 --
               </div>
               <div v-else>
-                {{ item.data.map(it => it.range.join(' ~ ')).join(',') }}
+                {{ item.data.filter(it => it.mode === 'all' || (active === 0 && it.mode === 'delivery' || active === 1 && it.mode === 'collection')).map(it => it.range.join(' ~ ')).join(',') }}
               </div>
             </div>
           </div>

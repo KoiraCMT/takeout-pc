@@ -196,6 +196,9 @@ const startingCharge = computed(() => {
               {{ t('confirm') }}
             </va-button>
           </div>
+          <div v-if="distanceAndCharge !== null && distanceAndCharge.label">
+            {{ t('distance', { distance: distanceAndCharge.label }) }}
+          </div>
         </va-form>
       </template>
 
@@ -249,17 +252,18 @@ const startingCharge = computed(() => {
             <div>{{ merchantStore.symbol + formatPrice(merchantStore.delivery?.delivery_surcharge) }}</div>
           </div>
         </template>
-
-        <div v-if="distanceAndCharge !== null" flex justify-between w-60>
-          <div v-t="'delivery_charge'" />
-          <div v-if="!cartStore.isFreightFree">
-            {{ merchantStore.symbol + formatPrice(distanceAndCharge.cost) }}
+        <template v-if="distanceAndCharge !== null">
+          <div flex justify-between w-60>
+            <div v-t="'delivery_charge'" />
+            <div v-if="!cartStore.isFreightFree">
+              {{ merchantStore.symbol + formatPrice(distanceAndCharge.cost) }}
+            </div>
+            <div v-else>
+              <del text-gray-3 mr-2>{{ merchantStore.symbol + formatPrice(distanceAndCharge.cost) }}</del>
+              <span>{{ merchantStore.symbol }}0</span>
+            </div>
           </div>
-          <div v-else>
-            <del text-gray-3 mr-2>{{ merchantStore.symbol + formatPrice(distanceAndCharge.cost) }}</del>
-            <span>{{ merchantStore.symbol }}0</span>
-          </div>
-        </div>
+        </template>
         <div v-else v-t="'address_error'" class="ta-r error-address" text-red />
       </template>
       <div flex justify-between w-60 font-bold text-xl>
