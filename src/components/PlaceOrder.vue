@@ -60,6 +60,7 @@ const placeOrderData = reactive<StoreOrder>({
   note: '',
   delivery_at: '',
   gift_index: 0,
+  is_book: 0,
 })
 const tabIndex = ref(!cartStore.cart?.type ? 0 : cartStore.cart.type - 1)
 watch(() => tabIndex.value, (val) => {
@@ -121,6 +122,10 @@ const handleCheckout = () => {
     toast.warning(t('address_error'))
     return
   }
+
+  if (placeOrderData.delivery_at)
+    placeOrderData.is_book = deliveryTimes.value.indexOf(placeOrderData.delivery_at) > 0 ? 1 : 0
+
   checkoutLoading.value = true
   storeOrder(customerStore.customer.id, placeOrderData).then((res) => {
     appStore.hiddenCart()

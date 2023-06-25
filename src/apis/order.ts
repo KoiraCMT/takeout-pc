@@ -12,6 +12,8 @@ export interface StoreOrder {
   note: string
   delivery_at: string
   gift_index: number | null
+
+  is_book: number
 }
 
 export interface Order {
