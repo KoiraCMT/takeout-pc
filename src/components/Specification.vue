@@ -170,7 +170,10 @@ const removeFromCart = throttle(async () => {
     <template #content>
       <div v-if="!loading">
         <div flex justify-between items-center>
-          <div>
+          <div flex items-center>
+            <template v-if="goods.icon">
+              <img v-for="it in goods.icon" :key="it" :src="`/icons/${it}.svg`" width="20">
+            </template>
             {{ goods.name + (merchantStore.merchant?.show_chinese && goods.chinese ? ` ${goods.chinese}` : '') }}
           </div>
           <div i-carbon-close class="close-btn" @click="show = false" />

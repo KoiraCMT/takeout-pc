@@ -33,7 +33,9 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
             <div flex flex-col justify-between flex-1>
               <div>
                 <div flex items-center>
-                  <img v-if="goods.icon" :src="`/icons/${goods.icon}.svg`" width="30">
+                  <template v-if="goods.icon">
+                    <img v-for="it in goods.icon" :key="it" :src="`/icons/${it}.svg`" width="20">
+                  </template>
                   <span>{{ goods.name }}</span>
                   <span v-if="goods.chinese">({{ goods.chinese }})</span>
                 </div>
