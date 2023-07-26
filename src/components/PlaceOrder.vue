@@ -112,6 +112,10 @@ const paymentMethodRule = [(val: number) => val !== 0]
 const toast = useToast()
 const checkoutLoading = ref(false)
 const router = useRouter()
+
+const handleBooking = (val: string) => {
+  placeOrderData.is_book = deliveryTimes.value.indexOf(val) > 0 ? 1 : 0
+}
 const handleCheckout = () => {
   if (placeOrderData.payment_method === PaymentMethod.None) {
     toast.warning(t('payment_method_tip'))
@@ -122,9 +126,6 @@ const handleCheckout = () => {
     toast.warning(t('address_error'))
     return
   }
-
-  if (placeOrderData.delivery_at)
-    placeOrderData.is_book = deliveryTimes.value.indexOf(placeOrderData.delivery_at) > 0 ? 1 : 0
 
   checkoutLoading.value = true
   storeOrder(customerStore.customer.id, placeOrderData).then((res) => {
@@ -214,7 +215,7 @@ const startingCharge = computed(() => {
 
       <div flex mt-4 items-center>
         <div v-t="cartStore.cart.type === OrderType.Delivery ? 'expected_delivery_time' : 'take_time'" mr-6 />
-        <va-select v-model="placeOrderData.delivery_at" :options="deliveryTimes" />
+        <va-select v-model="placeOrderData.delivery_at" :options="deliveryTimes" @update:model-value="handleBooking" />
       </div>
 
       <va-divider mt-4 />
