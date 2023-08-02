@@ -32,7 +32,7 @@ const { t } = useI18n()
         <va-tabs v-model="active">
           <template #tabs>
             <va-tab v-for="it in ['delivery', 'collection']" :key="it">
-              {{ it }}
+              {{ t(it) }}
             </va-tab>
           </template>
         </va-tabs>
