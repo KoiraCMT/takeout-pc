@@ -133,7 +133,7 @@ const count = (order: OrderItem) => {
             <div flex justify-between>
               <span>{{ item.created_at }}</span>
               <span flex items-center>
-                {{ ShowOrderState[item.state] }}
+                {{ t(ShowOrderState[item.state].toLowerCase()) }}
                 <div i-carbon-chevron-right />
               </span>
             </div>

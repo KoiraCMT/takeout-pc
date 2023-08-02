@@ -1,0 +1,92 @@
+not-found: No se puede encontrar
+about: Sobre
+back: Volver
+go: Ir
+home: Casa
+sales: Ventas
+notes: Nota
+menu: Menú
+phone: Teléfono
+phonePlaceholder: 'Teléfono móvil'
+name: 'Nombre'
+customerFormTitle: 'Por favor complete la siguiente información: '
+confirm: Confirmar
+pleaseEnter: 'Por favor ingrese'
+login: Iniciar sesión
+account: Cuenta
+item_in_total: 'Hay 1 artículo en total | Hay {count} artículos en total'
+empty: Vacío
+empty_cart: '¿Estás seguro de vaciar el carrito de compras?'
+collection: Colección
+delivery: Entrega
+postcode: 'Código postal'
+town: Ciudad
+address: Dirección
+invalid_postcode: 'Código postal inválido'
+subtotal: Subtotal
+total: Total
+over_off: '{discount} de descuento, más de {total}'
+packing_charge: 'Cargo por embalaje'
+service_money: 'Cargo de servicio'
+delivery_charge: 'Cargo por entrega'
+address_error: 'La dirección es incorrecta o la dirección de envío está fuera del rango de envío del comercio.'
+distance: 'La dirección está a {distance} del comerciante.'
+online_payment_fee: 'Tarifa de pago en línea'
+expected_delivery_time: 'Tiempo de entrega esperado'
+take_time: 'Toma tiempo'
+gift: Regalo
+online_payment: 'Pago en línea'
+cash: 'Paga en efectivo'
+payment: Pago
+note: Nota
+payment_method_tip: 'Por favor seleccione un método de pago'
+starting_price: 'Precio de salida'
+online_minimum_charge_tip: 'Necesita más de {total} para pagar en línea.'
+order_at_least: 'Ordena al menos'
+checkout: Revisa
+submit_success: 'Enviado con éxito'
+submit_success_desc: 'Su pedido ha sido enviado. Después de <span class="font-emphasize">{second}</span> segundos, vaya al pedido'
+payment_countdown: 'Tiempo de pago restante: '
+card: 'Tarjeta de crédito o débito'
+stripe_processing: 'Su pago se está procesando.'
+stripe_requires_payment_method: 'Su pago no fue exitoso, inténtelo nuevamente.'
+something_wrong: 'Algo salió mal.'
+pay: Pagar
+order_closed: 'El pedido ha sido cerrado'
+order_submitted: 'El pedido enviado'
+order_waiting: 'Esperando que el comerciante tome el pedido'
+order_taken: 'El comerciante ha tomado el pedido'
+order_rejected: 'El comerciante ha rechazado el pedido'
+order_completed: 'Pedido completado'
+order_unknown: 'Estado de pedido desconocido'
+order_total: 'Total del pedido'
+shipping_info: 'Información de envío'
+way_of_dining: 'Forma de cenar'
+order_info: 'Información del pedido'
+order_no: 'Número de pedido'
+placed_at: 'Pedido realizado a las'
+delivery_surcharge_tip: 'Puedes realizar un pedido pagando un adicional de {money}'
+delivery_surcharge: 'Recargo de entrega'
+opening_hours: 'Horario de apertura'
+information: Información
+equal_select: 'seleccionar 1 artículo | seleccionar {count} artículos'
+lt_select: 'seleccionar menos de 1 artículo | seleccionar menos de {count} artículos'
+mt_select: 'seleccionar más de 1 artículo | seleccionar más de {count} artículos'
+please_choose: 'Por favor, elige'
+add_to_cart: 'Agregar al carrito'
+total_of: 'Un total de {count}'
+all_orders: '¡Eso es todo los pedidos!'
+orders: Pedidos
+Sunday: Domingo
+Monday: Lunes
+Tuesday: Martes
+Wednesday: Miércoles
+Thursday: Jueves
+Friday: Viernes
+Saturday: Sábado
+closed: Cerrado
+submitted: Enviado
+waiting: Esperando
+received: Recibido
+refund: Reembolso
+completed: Completado

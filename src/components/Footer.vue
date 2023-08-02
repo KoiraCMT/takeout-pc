@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { DayOfWeek } from '~/apis/CommonEnum'
 import { useMerchantStore } from '~/store/merchant'
 
 const merchantStore = useMerchantStore()
 const active = ref(0)
+const { t } = useI18n()
 </script>
 
 <template>
@@ -37,7 +39,7 @@ const active = ref(0)
         <div mb-4>
           <div v-for="item in merchantStore.merchant?.opening_hour_with_delivery_mode" :key="item.day" flex>
             <div w-40>
-              {{ DayOfWeek[item.day] }}:
+              {{ t(DayOfWeek[item.day]) }}:
             </div>
             <div>
               <div v-if="item.data === null">
