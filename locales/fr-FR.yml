@@ -1,0 +1,92 @@
+not-found: Pas trouvé
+about: À propos
+back: Retour
+go: Allez
+home: Maison
+sales: Ventes
+notes: Notes
+menu: Le menu
+phone: Téléphone
+phonePlaceholder: Téléphone portable
+name: Le nom
+customerFormTitle: "Veuillez remplir les informations suivantes:"
+confirm: Confirmer
+pleaseEnter: Veuillez entrer
+login: Se connecter
+account: Compte
+item_in_total: "Il y a 1 article au total | Il y a {count} articles au total"
+empty: Vide
+empty_cart: Êtes-vous sûr de vider le panier?
+collection: Retrait
+delivery: Livraison
+postcode: Code postal
+town: Ville
+address: Adresse
+invalid_postcode: Code postal invalide
+subtotal: Sous - Total
+total: Total
+over_off: '{discount} de réduction, pour plus de {total}'
+packing_charge: "Frais d'emballage"
+service_money: Frais de service
+delivery_charge: Frais de livraison
+address_error: L'adresse est incorrecte ou l'adresse de livraison est en dehors de la zone de livraison du commerçant
+distance: L'adresse est à {distance} du commerçant
+online_payment_fee: Paiement des frais en ligne
+expected_delivery_time: Heure de livraison prévue
+take_time: Temps de préparation
+gift: Cadeaux
+online_payment: Paiement en ligne
+cash: Payer en espèces
+payment: Paiement
+note: Note
+payment_method_tip: Veuillez sélectionner un mode de paiement
+starting_price: Prix de départ
+online_minimum_charge_tip: Vous avez besoin de plus de {total} pour effectuer un paiement en ligne.
+order_at_least: Commande d'au moins
+checkout: Passer à la caisse
+submit_success: Soumis avec succès
+submit_success_desc: 'Votre commande a été soumise. Après <span class="font-emphasize">{second}</span> secondes, allez à la commande'
+payment_countdown: "Temps restant pour le paiement:"
+card: Carte de crédit ou de débit
+stripe_processing: Votre paiement est en cours de traitement.
+stripe_requires_payment_method: Votre paiement n'a pas réussi, veuillez réessayer.
+something_wrong: Quelque chose s'est mal passé.
+pay: Payer
+order_closed: 'La commande a été clôturée'
+order_submitted: 'La commande a été soumise'
+order_waiting: 'En attente que le commerçant prenne la commande'
+order_taken: 'Le commerçant a accepté la commande'
+order_rejected: 'Le commerçant a rejeté la commande'
+order_completed: 'Commande terminée'
+order_unknown: 'Statut de commande inconnu'
+order_total: total de la commande
+shipping_info: Informations de livraison
+way_of_dining: Mode de repas
+order_info: Informations sur la commande
+order_no: Numéro de commande
+placed_at: Commande passée à
+delivery_surcharge_tip: Vous pouvez passer une commande en payant un supplément de {money}
+delivery_surcharge: Supplément de livraison
+opening_hours: Heures d ouverture
+information: Informations
+equal_select: 'sélectionner 1 article | sélectionner {count} articles'
+lt_select: 'sélectionner moins de 1 article | sélectionner moins de {count} articles'
+mt_select: 'sélectionner plus de 1 article | sélectionner plus de {count} articles'
+please_choose: Veuillez choisir
+add_to_cart: Ajouter au panier
+total_of: Au total {count}
+all_orders: C'est toutes les commandes !
+orders: Commandes
+Sunday: Dimanche
+Monday: Lundi
+Tuesday: Mardi
+Wednesday: Mercredi
+Thursday: Jeudi
+Friday: Vendredi
+Saturday: Samedi
+closed: Fermé
+submitted: Soumis
+waiting: En attente
+received: Reçu
+refund: Remboursement
+completed: Terminé
