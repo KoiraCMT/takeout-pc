@@ -77,4 +77,9 @@ add_to_cart: 'Add to cart'
 orders: 'Orders'
 total_of: 'A total of {count}'
 all_orders: "That's all the orders!"
-
+card_number: 'Card number'
+invalid_email: 'Invalid email'
+invalid_card_number: 'Invalid card number'
+invalid_expiry_date: 'Invalid expiry date'
+invalid_cvc: 'Invalid CVC'
+cardholder_name: 'cardholder name'

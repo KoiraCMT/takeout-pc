@@ -77,3 +77,12 @@ export enum ShowOrderState {
 export function getOrders(id: number, params: { state: number; page: number }): Promise<ResponsePage<OrderItem[]>> {
   return http.get(`/orders/${id}`, { params })
 }
+
+export interface PaymentInfo {
+  remain_seconds: number
+  total: number
+}
+
+export function findOrderPayment(id: number): Promise<PaymentInfo> {
+  return http.get(`/order/${id}/payment`)
+}

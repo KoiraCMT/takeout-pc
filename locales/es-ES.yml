@@ -90,3 +90,8 @@ waiting: Esperando
 received: Recibido
 refund: Reembolso
 completed: Completado
+invalid_email: 'Email inválido'
+invalid_card_number: 'Número de tarjeta inválido'
+invalid_expiry_date: 'Fecha de vencimiento inválida'
+invalid_cvc: 'CVC inválido'
+card_number: 'Número de tarjeta'

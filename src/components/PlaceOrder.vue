@@ -11,11 +11,12 @@ import type { DistanceAndCharge } from '~/apis/customer'
 import { promotionLabels } from '~/utils/helper'
 import { formatPrice } from '~/apis/goods'
 import type { StoreOrder } from '~/apis/order'
+import { storeOrder } from '~/apis/order'
 import { useCost } from '~/uses/useCost'
 import { getDeliveryTimes } from '~/apis/common'
 import { usePlaceOrder } from '~/uses/pages/placeOrder'
-import { storeOrder } from '~/apis/order'
 import { useAppStore } from '~/store/app'
+
 const { t } = useI18n()
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
@@ -131,10 +132,8 @@ const handleCheckout = () => {
   storeOrder(customerStore.customer.id, placeOrderData).then((res) => {
     appStore.hiddenCart()
     if (placeOrderData.payment_method === PaymentMethod.Online)
-      router.push(`/payment/${res.id}`)
-
-    else
-      router.push(`/success/${res.id}`)
+      router.push(`/payment/${placeOrderData.online_payment_method}/${res.id}`)
+    else router.push(`/success/${res.id}`)
   }).finally(() => {
     checkoutLoading.value = false
   })
@@ -161,6 +160,18 @@ const onlineMinimumChargeTip = computed(() => {
 const startingCharge = computed(() => {
   return merchantStore.symbol + formatPrice(cartStore.cart.type === OrderType.Delivery ? startingPrice.value : (merchantStore.delivery?.collection_charge ?? 0))
 })
+
+const onlineVisible = ref(false)
+watch(() => placeOrderData.payment_method, (val) => {
+  if (val === PaymentMethod.Online) {
+    placeOrderData.online_payment_method = merchantStore.paymentConfig!.online_payment_methods[0]
+    if (merchantStore.paymentConfig!.online_payment_methods.length > 0)
+      onlineVisible.value = true
+  }
+  else {
+    onlineVisible.value = false
+  }
+})
 </script>
 
 <template>
@@ -185,7 +196,7 @@ const startingCharge = computed(() => {
       <div v-if="cartStore.cart.type === OrderType.Collection" flex>
         <div v-t="'address'" mr-4 />
         <div>
-          {{ merchantStore.merchant.address }}
+          {{ merchantStore.merchant?.address }}
         </div>
       </div>
       <div my-4>
@@ -291,6 +302,18 @@ const startingCharge = computed(() => {
           </va-radio>
         </div>
 
+        <template v-if="onlineVisible">
+          <va-divider mt-4 />
+          <h2 v-t="'online_payment'" mb-3 />
+          <div v-for="item in merchantStore.paymentConfig?.online_payment_methods" :key="item">
+            <va-radio v-model="placeOrderData.online_payment_method" :option="item">
+              <div>
+                <img :src="`/${item}.png`" style="height: 40px">
+              </div>
+            </va-radio>
+          </div>
+        </template>
+
         <va-divider mt-4 />
         <h2 v-t="'note'" mb-3 />
         <va-input
@@ -303,8 +326,8 @@ const startingCharge = computed(() => {
         <img src="/allergy.jpeg" style="width: 70%">
       </va-form>
       <div mt-4>
-        <p v-if="merchantStore.merchant.remind" text-5="">
-          {{ merchantStore.merchant.remind }}
+        <p v-if="merchantStore.merchant?.remind" text-5="">
+          {{ merchantStore.merchant?.remind }}
         </p>
         <div text-right color-red>
           {{ onlineMinimumChargeTip }}
