@@ -87,6 +87,7 @@ const cvcRules = required(`${t('pleaseEnter')} CVC`)
 const nameRules = required(`${t('pleaseEnter')} ${t('cardholder_name')}`)
 const postcodeRules = required(`${t('pleaseEnter')} ${t('postcode')}`)
 const btnLoading = ref(false)
+const paymentError = ref('')
 const pay = async () => {
   if (formRef.value!.validate()) {
     try {
@@ -102,6 +103,8 @@ const pay = async () => {
       }
       await worldpayPayment(Number(id.value), data)
       await router.replace(`/success/${id.value}`)
+    } catch (e: any) {
+      paymentError.value = e.message || e.data.message
     } finally {
       btnLoading.value = false
     }
@@ -151,6 +154,7 @@ const pay = async () => {
           <va-input v-model="user.postal_code" input-class="text-right" :label="t('postcode')" :rules="postcodeRules"/>
         </va-form>
       </div>
+      <div style="color: red">{{ paymentError }}</div>
       <div class="payment-logo">
         <img src="/visa.png">
         <img src="/mastercard.png">

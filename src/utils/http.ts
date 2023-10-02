@@ -27,7 +27,7 @@ http.interceptors.response.use(
     }
     else if (status === 400) {
       toast.warning(data.message)
-      window.location.href = '/404'
+      // window.location.href = '/404'
     }
     return Promise.reject(error.response)
   },
