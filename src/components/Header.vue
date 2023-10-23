@@ -62,6 +62,14 @@ watch(() => route.name, (val) => {
       <!--      </va-popover> -->
     </div>
     <div flex items-center>
+      <router-link
+        v-if="merchantStore.merchant?.announcement"
+        :style="{ color: route.name === 'search' ? 'var(--primary)' : '' }"
+        to="/search"
+        hover-color-orange
+      >
+        <div mr-4 i-carbon-search cursor-pointer />
+      </router-link>
       <va-badge :text="merchantStore.opening && cartStore.cart.length ? cartStore.cart.length : ''">
         <div i-carbon-shopping-cart cursor-pointer @click="handleShowCheckout" />
       </va-badge>
