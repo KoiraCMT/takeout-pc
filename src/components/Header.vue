@@ -63,7 +63,6 @@ watch(() => route.name, (val) => {
     </div>
     <div flex items-center>
       <router-link
-        v-if="merchantStore.merchant?.announcement"
         :style="{ color: route.name === 'search' ? 'var(--primary)' : '' }"
         to="/search"
         hover-color-orange
