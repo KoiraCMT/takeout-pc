@@ -50,6 +50,7 @@ export interface Delivery {
   can_book: YesOrNo
   starting_price: number
   delivery_charge: number
+  collection_service_charge: number
   service_charge: number
   delivery_time: string
   prepare_time: string

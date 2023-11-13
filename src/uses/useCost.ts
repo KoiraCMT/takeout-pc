@@ -13,7 +13,7 @@ export function useCost() {
       if (merchantStore.delivery.service_rate > 0)
         return parseFloat(((cartStore.cart.total * merchantStore.delivery.service_rate) / 100).toFixed(2))
       else
-        return merchantStore.delivery.service_charge
+        return cartStore.cart.type === OrderType.Delivery ? merchantStore.delivery.service_charge : merchantStore.delivery.collection_service_charge
     }
     return 0
   })
@@ -21,7 +21,8 @@ export function useCost() {
     return (
       cartStore.cart.total
         - cartStore.cart.discount_amount
-        + (merchantStore.delivery ? (merchantStore.delivery.service_charge + merchantStore.delivery.packing_charge) : 0)
+        + (merchantStore.delivery ? merchantStore.delivery.packing_charge : 0)
+        + serviceCharge.value
         + (cartStore.cart.type === OrderType.Delivery && !cartStore.isFreightFree && cartStore.cart.distance_and_charge
           ? cartStore.cart.distance_and_charge.cost
           : 0)
