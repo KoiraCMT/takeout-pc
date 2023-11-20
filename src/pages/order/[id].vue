@@ -81,6 +81,13 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
             <div v-t="'delivery_surcharge'" />
             <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.delivery_surcharge) }}</span>
           </div>
+          <div
+            v-if="order && order?.order_detail && order?.order_detail?.online_payment_charge > 0"
+            justify-between flex w-60 ml-auto
+          >
+            <div v-t="'online_payment_fee'" />
+            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.online_payment_charge) }}</span>
+          </div>
           <div v-if="order && order?.order_detail && order?.type === 1" justify-between flex w-60 ml-auto>
             <div v-t="'delivery_charge'" />
             <div v-if="order?.order_detail && order?.order_detail?.discount_delivery_charge === 0">

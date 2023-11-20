@@ -64,7 +64,7 @@ export function useCost() {
   })
 
   const onlinePaymentFee = computed(() => {
-    return Math.round((goodsWithPromotionPrice.value / 100) * (merchantStore.paymentConfig?.online_payment_rate ?? 0))
+    return merchantStore.paymentConfig?.online_payment_rate ?? 0
   })
 
   const wrapTotal = (paymentMethod: Ref<PaymentMethod>) => {

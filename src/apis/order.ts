@@ -38,6 +38,7 @@ export interface OrderDetail {
   goods_total: number
   discount_amount: number
   promotion_content: Record<number, PromotionWithType>
+  online_payment_charge: number
   goods: CartItem[]
   discount_delivery_charge: number
   note: string | null
