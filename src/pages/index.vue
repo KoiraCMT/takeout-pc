@@ -28,6 +28,19 @@ watch(() => categoriesWithGoods.value, () => {
       <div inline-block>
         <div v-for="(item, idx) in categoriesWithGoods" :key="item.id" class="menu-item">
           <va-button :color="menuIdx === idx ? 'primary' : '#EDECEB'" :text-color="menuIdx === idx ? 'white' : '' " mr-4 px-10 out round @click="menuIdx = idx">
+            <template v-if="item.icon">
+              <template v-for="it in item.icon">
+                <template v-if="it.indexOf('.') > -1">
+                  <img
+                    v-for="idx in parseInt(it.split('.')[1])"
+                    :key="idx"
+                    :src="`/icons/${it.split('.')[0]}.svg`"
+                    width="20"
+                  >
+                </template>
+                <img v-else :key="it" :src="`/icons/${it}.svg`" width="20" alt="">
+              </template>
+            </template>
             {{ item.name }}
           </va-button>
         </div>

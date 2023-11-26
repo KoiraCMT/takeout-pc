@@ -28,6 +28,7 @@ export interface Category {
   name: string
   order: number
   description: string
+  icon: string[] | null
 }
 
 export interface SpecificationContent {

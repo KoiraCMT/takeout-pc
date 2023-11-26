@@ -34,7 +34,17 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
               <div>
                 <div flex items-center>
                   <template v-if="goods.icon">
-                    <img v-for="it in goods.icon" :key="it" :src="`/icons/${it}.svg`" width="20">
+                    <template v-for="it in goods.icon">
+                      <template v-if="it.indexOf('.') > -1">
+                        <img
+                          v-for="idx in parseInt(it.split('.')[1])"
+                          :key="idx"
+                          :src="`/icons/${it.split('.')[0]}.svg`"
+                          width="20"
+                        >
+                      </template>
+                      <img v-else :key="it" :src="`/icons/${it}.svg`" width="20" alt="">
+                    </template>
                   </template>
                   <span>{{ goods.name }}</span>
                   <span v-if="goods.chinese">({{ goods.chinese }})</span>
