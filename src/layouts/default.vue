@@ -13,7 +13,7 @@
 <style scoped>
 main {
   min-height: 100%;
-  overflow: hidden;
+  width: 100%;
   background-color: var(--bg-color);
 }
 .content {

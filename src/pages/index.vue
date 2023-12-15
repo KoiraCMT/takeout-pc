@@ -17,6 +17,10 @@ watch(() => categoriesWithGoods.value, () => {
   })
 })
 // const { height } = useWindowSize()
+const clickMenu = (idx: number) => {
+  menuIdx.value = idx
+  console.log(menuIdx.value)
+}
 </script>
 
 <template>
@@ -26,8 +30,8 @@ watch(() => categoriesWithGoods.value, () => {
     </h1>
     <div ref="menuWrapper" mt-7 class="menu">
       <div inline-block>
-        <div v-for="(item, idx) in categoriesWithGoods" :key="item.id" class="menu-item">
-          <va-button :color="menuIdx === idx ? 'primary' : '#EDECEB'" :text-color="menuIdx === idx ? 'white' : '' " mr-4 px-10 out round @click="menuIdx = idx">
+        <div v-for="(item, idx) in categoriesWithGoods" :key="item.id" class="menu-item" @click="clickMenu(idx)">
+          <va-button :color="menuIdx === idx ? 'primary' : '#EDECEB'" :text-color="menuIdx === idx ? 'white' : '' " mr-4 px-10 out round>
             <template v-if="item.icon">
               <template v-for="it in item.icon">
                 <template v-if="it.indexOf('.') > -1">
@@ -69,5 +73,9 @@ watch(() => categoriesWithGoods.value, () => {
 }
 .goods-item:nth-of-type(5n) {
   margin-right: 10px;
+}
+button {
+  cursor: pointer;
+  -webkit-appearance: none;
 }
 </style>

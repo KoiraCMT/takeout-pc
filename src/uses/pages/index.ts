@@ -16,6 +16,7 @@ export function useIndexScroll() {
       scrollX: true,
       scrollY: false,
       mouseWheel: true,
+      click: true,
     })
 
     menuList = menuItems
