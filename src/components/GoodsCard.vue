@@ -26,6 +26,8 @@ const cartItem = computed<CartItem | null>(() => {
   for (const k in cartStore.cart.goods) {
     if (k === key)
       return cartStore.cart.goods[k]
+    else if (`${key}-` === k)
+      return cartStore.cart.goods[k]
   }
   return null
 })

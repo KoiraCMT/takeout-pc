@@ -106,6 +106,10 @@ const isEnough = computed(() => {
       else if (item.compare === '>' && selectedIdsCount > item.count)
         flag++
     }
+
+    if (selectedIds === undefined && item.compare === '<') {
+      flag++
+    }
   })
   return flag === specifications.value.length
 })

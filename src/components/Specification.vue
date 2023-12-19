@@ -118,10 +118,9 @@ const goodsInCartKey = computed(() => {
 
 const isExistInCart = computed(() => {
   for (const goodsKey in cartStore.cart.goods) {
-    if (goodsKey === goodsInCartKey.value)
+    if (goodsKey === goodsInCartKey.value || goodsKey === `${goodsInCartKey.value}-`)
       return true
   }
-
   return false
 })
 
@@ -129,6 +128,8 @@ const cartItem = computed(() => {
   const k = goodsInCartKey.value
   for (const key in cartStore.cart.goods) {
     if (key === k)
+      return cartStore.cart.goods[key]
+    else if (`${k}-` === key)
       return cartStore.cart.goods[key]
   }
   return null
