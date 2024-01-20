@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRequest } from 'vue-request'
 import { throttle } from 'lodash'
-import { formatNeedSelectedLabel } from '~/utils/helper'
+import { formatNeedSelectedLabel, symbolWithPrice } from '~/utils/helper'
 import type { CartItem } from '~/apis/cart'
 import { useMerchantStore } from '~/store/merchant'
 import type { SpecificationContent, SpecificationOption } from '~/apis/goods'
@@ -209,7 +209,7 @@ const removeFromCart = throttle(async () => {
           <div>
             <span v-t="'total'" />:
             <span class="font-emphasize" style="font-size: 1.4rem">
-              {{ merchantStore.merchant?.local.symbol + (total / 100).toFixed(2) }}
+              {{ symbolWithPrice(total / 100) }}
             </span>
           </div>
           <div v-if="!optionLoading" flex items-center>

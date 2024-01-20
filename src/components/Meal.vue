@@ -263,7 +263,7 @@ const addToCart = throttle(async () => {
       >
         <div class="meal-btn_text">
           <div class="meal-btn_price">
-            {{ symbolWithPrice(total) }}
+            {{ symbolWithPrice(total / 100) }}
           </div>
           <div>{{ isEnough ? t('add_to_cart') : t('please_choose') }}</div>
         </div>

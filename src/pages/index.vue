@@ -19,7 +19,6 @@ watch(() => categoriesWithGoods.value, () => {
 // const { height } = useWindowSize()
 const clickMenu = (idx: number) => {
   menuIdx.value = idx
-  console.log(menuIdx.value)
 }
 </script>
 

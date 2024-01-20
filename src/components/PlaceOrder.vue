@@ -8,8 +8,7 @@ import { useCustomerStore } from '~/store/customer'
 import { required } from '~/utils/formRules'
 import { usePostcode } from '~/uses/usePostcode'
 import type { DistanceAndCharge } from '~/apis/customer'
-import { promotionLabels } from '~/utils/helper'
-import { formatPrice } from '~/apis/goods'
+import { promotionLabels, symbolWithPrice } from '~/utils/helper'
 import type { StoreOrder } from '~/apis/order'
 import { storeOrder } from '~/apis/order'
 import { useCost } from '~/uses/useCost'
@@ -52,7 +51,7 @@ const handleConfirm = () => {
 loadDistanceAndCharge()
 const { serviceCharge, onlinePaymentFee, wrapTotal, startingPrice } = useCost()
 
-const promotions = computed(() => promotionLabels(cartStore.cart.promotions, merchantStore.symbol))
+const promotions = computed(() => promotionLabels(cartStore.cart.promotions, symbolWithPrice))
 
 const placeOrderData = reactive<StoreOrder>({
   type: cartStore.cart.type!,
@@ -152,13 +151,13 @@ const onlineMinimumChargeTip = computed(() => {
     && merchantStore.paymentConfig!.online_minimum_charge
     && cartStore.cart.total < merchantStore.paymentConfig!.online_minimum_charge
   )
-    return t('online_minimum_charge_tip', { total: merchantStore.symbol + formatPrice(merchantStore.paymentConfig?.online_minimum_charge) })
+    return t('online_minimum_charge_tip', { total: symbolWithPrice(merchantStore.paymentConfig?.online_minimum_charge ?? 0) })
 
   return ''
 })
 
 const startingCharge = computed(() => {
-  return merchantStore.symbol + formatPrice(cartStore.cart.type === OrderType.Delivery ? startingPrice.value : (merchantStore.delivery?.collection_charge ?? 0))
+  return symbolWithPrice(cartStore.cart.type === OrderType.Delivery ? startingPrice.value : (merchantStore.delivery?.collection_charge ?? 0))
 })
 
 const onlineVisible = ref(false)
@@ -230,7 +229,7 @@ watch(() => placeOrderData.payment_method, (val) => {
       </div>
 
       <va-divider mt-4 />
-      <div v-for="(promotion, idx) in promotions" :key="idx" justify-between flex w-60>
+      <div v-for="(promotion, idx) in promotions" :key="idx" justify-between flex w-90>
         <div>
           {{ promotion[0] }}
         </div>
@@ -242,61 +241,61 @@ watch(() => placeOrderData.payment_method, (val) => {
         v-if="merchantStore.delivery?.packing_charge > 0"
         flex
         justify-between
-        w-60
+        w-90
       >
         <div v-t="'packing_charge'" />
-        <div>{{ merchantStore.symbol + formatPrice(merchantStore.delivery?.packing_charge) }}</div>
+        <div>{{ symbolWithPrice(merchantStore.delivery?.packing_charge / 100) }}</div>
       </div>
-      <div v-if="serviceCharge > 0" flex justify-between w-60>
+      <div v-if="serviceCharge > 0" flex justify-between w-90>
         <div v-t="'service_money'" />
-        <div>{{ merchantStore.symbol + formatPrice(serviceCharge) }}</div>
+        <div>{{ symbolWithPrice(serviceCharge / 100) }}</div>
       </div>
       <div
         v-if="placeOrderData.payment_method === PaymentMethod.Online && merchantStore.paymentConfig?.online_payment_rate"
         flex
         justify-between
-        w-60
+        w-90
       >
         <div v-t="'online_payment_fee'" />
         <div>
-          {{ merchantStore.symbol + formatPrice(onlinePaymentFee) }}
+          {{ symbolWithPrice(onlinePaymentFee / 100) }}
         </div>
       </div>
       <template v-if="cartStore.cart.type === OrderType.Delivery">
         <template v-if="merchantStore.delivery?.delivery_surcharge > 0 && cartStore.cart.total < startingPrice">
-          <div flex w-60 justify-between>
+          <div flex w-90 justify-between>
             <div v-t="'delivery_surcharge'" />
-            <div>{{ merchantStore.symbol + formatPrice(merchantStore.delivery?.delivery_surcharge) }}</div>
+            <div>{{ symbolWithPrice(merchantStore.delivery?.delivery_surcharge) }}</div>
           </div>
         </template>
         <template v-if="distanceAndCharge !== null">
-          <div flex justify-between w-60>
+          <div flex justify-between w-90>
             <div v-t="'delivery_charge'" />
             <div v-if="!cartStore.isFreightFree">
-              {{ merchantStore.symbol + formatPrice(distanceAndCharge.cost) }}
+              {{ symbolWithPrice(distanceAndCharge.cost / 100) }}
             </div>
             <div v-else>
-              <del text-gray-3 mr-2>{{ merchantStore.symbol + formatPrice(distanceAndCharge.cost) }}</del>
-              <span>{{ merchantStore.symbol }}0</span>
+              <del text-gray-3 mr-2>{{ symbolWithPrice(distanceAndCharge.cost / 100) }}</del>
+              <span>{{ symbolWithPrice(0) }}</span>
             </div>
           </div>
         </template>
         <div v-else v-t="'address_error'" class="ta-r error-address" text-red />
       </template>
-      <div flex justify-between w-60 font-bold text-xl>
+      <div flex justify-between w-90 font-bold text-xl>
         <div v-t="'total'" />
         <div>
-          {{ merchantStore.symbol + formatPrice(total) }}
+          {{ symbolWithPrice(total / 100) }}
         </div>
       </div>
       <va-divider mt-4 />
       <va-form ref="orderForm">
         <h2 v-t="'payment'" mb-3 />
         <div v-for="(label, idx) in paymentMethods" :key="idx">
-          <va-radio v-model="placeOrderData.payment_method" :option="parseInt(idx)" :rules="paymentMethodRule">
+          <va-radio v-model="placeOrderData.payment_method" :option="+idx" :rules="paymentMethodRule">
             <div flex items-center>
-              <div v-if="parseInt(idx) === PaymentMethod.Cash" i-carbon-money color-orange mr-3 text-6 />
-              <div v-else-if="parseInt(idx) === PaymentMethod.Online" i-carbon-carbon-for-ibm-dotcom color-orange mr-3 text-6 />
+              <div v-if="+idx === PaymentMethod.Cash" i-carbon-money color-orange mr-3 text-6 />
+              <div v-else-if="+idx === PaymentMethod.Online" i-carbon-carbon-for-ibm-dotcom color-orange mr-3 text-6 />
               {{ label }}
             </div>
           </va-radio>
@@ -332,7 +331,7 @@ watch(() => placeOrderData.payment_method, (val) => {
         <div text-right color-red>
           {{ onlineMinimumChargeTip }}
         </div>
-        <div v-if="merchantStore.delivery?.delivery_surcharge > 0 && cartStore.cart.total < startingPrice" v-t="{ path: 'delivery_surcharge_tip', args: { money: merchantStore.symbol + formatPrice(merchantStore.delivery?.delivery_surcharge) } }" text-right text-red />
+        <div v-if="merchantStore.delivery?.delivery_surcharge > 0 && cartStore.cart.total < startingPrice" v-t="{ path: 'delivery_surcharge_tip', args: { money: symbolWithPrice(merchantStore.delivery?.delivery_surcharge / 100) } }" text-right text-red />
         <div flex flex-row-reverse mt-1>
           <va-button text-color="white" :disabled="!canCheckout || onlineMinimumChargeTip !== ''" :loading="checkoutLoading" @click="handleCheckout">
             {{ canCheckout ? t('checkout') : `${t('order_at_least')}  ${startingCharge}` }}

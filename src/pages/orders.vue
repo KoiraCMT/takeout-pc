@@ -163,7 +163,7 @@ const count = (order: OrderItem) => {
             </div>
             <div class="amount-count" text-right>
               <div color-black>
-                {{ symbolWithPrice(item.total) }}
+                {{ symbolWithPrice(item.total / 100) }}
               </div>
               <small v-t="{ path: 'total_of', args: { count: count(item) } }" />
             </div>

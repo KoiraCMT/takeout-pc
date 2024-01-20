@@ -3,6 +3,7 @@ import { StripeElement, StripeElements } from 'vue-stripe-js'
 import type { PaymentIntentResult, StripeElementChangeEvent } from '@stripe/stripe-js'
 import { useRouteParams } from '@vueuse/router'
 import VueCountdown from '@chenfengyuan/vue-countdown'
+import { symbolWithPrice } from '../../../utils/helper'
 import { formatPrice } from '~/apis/goods'
 import type { Stripe } from '~/apis/payment'
 import { stripeComplete, stripePayment } from '~/apis/payment'
@@ -123,7 +124,7 @@ const jump = () => {
 <template>
   <div flex="" flex-col="" items-center="">
     <p mt-12 mb-5 font-bold text-7="">
-      {{ merchantStore.symbol + formatPrice(data.total) }}
+      {{ symbolWithPrice(data.total / 100) }}
     </p>
     <div>
       <VueCountdown v-if="data.remain_seconds !== 0" v-slot="{ minutes, seconds }" class="payment_countdown" :time="data.remain_seconds * 1000" :transform="transformSlotProps" @end="showModal = true">

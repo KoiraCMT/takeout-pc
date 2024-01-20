@@ -4,7 +4,7 @@ import { useRequest } from 'vue-request'
 import { OrderType } from '~/apis/CommonEnum'
 import { showOrder } from '~/apis/order'
 import { orderStatusLabel } from '~/uses/useLabel'
-import { promotionLabels, specificationLabel } from '~/utils/helper'
+import { promotionLabels, specificationLabel, symbolWithPrice } from '~/utils/helper'
 import { useMerchantStore } from '~/store/merchant'
 import { formatPrice } from '~/apis/goods'
 const { t } = useI18n()
@@ -13,7 +13,7 @@ const { data: order, loading } = useRequest(showOrder, {
   defaultParams: [id.value as string],
 })
 const merchantStore = useMerchantStore()
-const promotions = computed(() => promotionLabels(order.value?.order_detail?.promotion_content ?? [], merchantStore.symbol))
+const promotions = computed(() => promotionLabels(order.value?.order_detail?.promotion_content ?? [], symbolWithPrice))
 </script>
 
 <template>
@@ -53,7 +53,7 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
                 <div v-if="goods.is_discount" i-carbon-tag-group text-orange />
               </div>
               <div flex justify-between>
-                <span>{{ merchantStore.symbol + formatPrice(goods.price) }}</span>
+                <span>{{ symbolWithPrice(goods.price / 100) }}</span>
                 <div>
                   X{{ goods.count }}
                 </div>
@@ -62,7 +62,7 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
           </div>
         </perfect-scrollbar>
         <div mt-10="">
-          <div v-for="(promotion, idx) in promotions" :key="idx" justify-between flex w-60 ml-auto>
+          <div v-for="(promotion, idx) in promotions" :key="idx" justify-between flex w-90 ml-auto>
             <div>
               {{ promotion[0] }}
             </div>
@@ -72,45 +72,45 @@ const promotions = computed(() => promotionLabels(order.value?.order_detail?.pro
           </div>
           <div
             v-if="order && order?.order_detail && order?.order_detail?.service_charge > 0"
-            justify-between flex w-60 ml-auto
+            justify-between flex w-90 ml-auto
           >
             <div v-t="'service_money'" />
-            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.service_charge) }}</span>
+            <span>{{ symbolWithPrice(order?.order_detail?.service_charge / 100) }}</span>
           </div>
           <div
             v-if="order && order?.order_detail && order?.order_detail?.packing_charge > 0"
-            justify-between flex w-60 ml-auto
+            justify-between flex w-90 ml-auto
           >
             <div v-t="'packing_charge'" />
-            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.packing_charge) }}</span>
+            <span>{{ symbolWithPrice(order?.order_detail?.packing_charge / 100) }}</span>
           </div>
           <div
             v-if="order && order?.order_detail && order?.order_detail?.delivery_surcharge > 0"
-            justify-between flex w-60 ml-auto
+            justify-between flex w-90 ml-auto
           >
             <div v-t="'delivery_surcharge'" />
-            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.delivery_surcharge) }}</span>
+            <span>{{ symbolWithPrice(order?.order_detail?.delivery_surcharge / 100) }}</span>
           </div>
           <div
             v-if="order && order?.order_detail && order?.order_detail?.online_payment_charge > 0"
-            justify-between flex w-60 ml-auto
+            justify-between flex w-90 ml-auto
           >
             <div v-t="'online_payment_fee'" />
-            <span>{{ merchantStore.symbol + formatPrice(order?.order_detail?.online_payment_charge) }}</span>
+            <span>{{ symbolWithPrice(order?.order_detail?.online_payment_charge / 100) }}</span>
           </div>
-          <div v-if="order && order?.order_detail && order?.type === 1" justify-between flex w-60 ml-auto>
+          <div v-if="order && order?.order_detail && order?.type === 1" justify-between flex w-90 ml-auto>
             <div v-t="'delivery_charge'" />
             <div v-if="order?.order_detail && order?.order_detail?.discount_delivery_charge === 0">
-              {{ merchantStore.symbol + formatPrice(order?.order_detail?.delivery_charge) }}
+              {{ symbolWithPrice(order?.order_detail?.delivery_charge / 100) }}
             </div>
             <div v-else>
-              <del>{{ merchantStore.symbol + formatPrice(order?.order_detail?.delivery_charge) }}</del>
-              <span>{{ merchantStore.symbol }}0</span>
+              <del>{{ symbolWithPrice(order?.order_detail?.delivery_charge / 100) }}</del>
+              <span>{{ symbolWithPrice(0) }}</span>
             </div>
           </div>
           <div text-right>
             <span v-t="'order_total'" />:
-            <span text-5 font-bold="">{{ merchantStore.symbol + formatPrice(order?.total) }}</span>
+            <span text-5 font-bold="">{{ symbolWithPrice(order?.total / 100) }}</span>
           </div>
         </div>
       </div>

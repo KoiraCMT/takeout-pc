@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import { formatPrice } from '~/apis/goods'
 import { useMerchantStore } from '~/store/merchant'
 import { useCartStore } from '~/store/cart'
 import type { CartItem } from '~/apis/cart'
-import { specificationLabel } from '~/utils/helper'
+import { specificationLabel, symbolWithPrice } from '~/utils/helper'
 import Meal from '~/components/Meal.vue'
 
 const props = withDefaults(defineProps<{
@@ -14,7 +13,7 @@ const props = withDefaults(defineProps<{
 })
 const cartStore = useCartStore()
 const merchantStore = useMerchantStore()
-const price = formatPrice(props.goods.price)
+const price = symbolWithPrice(props.goods.price / 100)
 
 const cartItem = computed<CartItem | null>(() => {
   const ka: string[] = [props.goods.id.toString()]
@@ -104,7 +103,7 @@ const modalVisible = ref(false)
     </small>
 
     <div mt-auto flex justify-between items-center>
-      <span>{{ merchantStore.symbol + price }}</span>
+      <span>{{ price }}</span>
       <template v-if="merchantStore.opening">
         <div v-if="merchantStore.opening && goods.specification_id === 0">
           <Counter v-if="!loading" v-model="num" />
@@ -116,8 +115,8 @@ const modalVisible = ref(false)
           >
             <div i-carbon-shopping-bag style="font-size: 19px;color: var(--primary)" @click="modalVisible = true" />
           </va-badge>
-          <Specification v-if="goods.specification.type === 0" v-model:show="modalVisible" :goods="goods" />
-          <Meal v-if="goods.specification.type === 1" v-model:show="modalVisible" :goods="goods" />
+          <Specification v-if="goods.specification?.type === 0" v-model:show="modalVisible" :goods="goods" />
+          <Meal v-if="goods.specification?.type === 1" v-model:show="modalVisible" :goods="goods" />
         </div>
       </template>
     </div>
@@ -151,7 +150,7 @@ const modalVisible = ref(false)
         <div v-if="goods.is_discount" i-carbon-tag-group text-orange />
       </div>
       <div flex justify-between>
-        <span>{{ merchantStore.symbol + price }}</span>
+        <span>{{ price }}</span>
         <div>
           <Counter v-if="!loading" v-model="num" />
           <Loader v-else size="20px" />

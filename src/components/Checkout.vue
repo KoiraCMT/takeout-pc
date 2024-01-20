@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { symbolWithPrice } from '../utils/helper'
 import { useCartStore } from '~/store/cart'
 import { useMerchantStore } from '~/store/merchant'
-import { formatPrice } from '~/apis/goods'
 import PlaceOrder from '~/components/PlaceOrder.vue'
 import { useAppStore } from '~/store/app'
 
@@ -32,7 +32,7 @@ const emptyVisible = ref(false)
             <GoodsCard v-for="(item, idx) in cartStore.cart.goods" :key="idx" :goods="item" type="cart" mb-5 />
           </perfect-scrollbar>
           <h2 text-right text-5 mt-5>
-            {{ `${t('subtotal')}: ${merchantStore.symbol} ${formatPrice(cartStore.cart.total)}` }}
+            {{ `${t('subtotal')}:  ${symbolWithPrice(cartStore.cart.total / 100)}` }}
           </h2>
         </div>
         <va-divider vertical mx-5 />

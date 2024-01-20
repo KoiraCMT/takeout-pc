@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import VueCountdown from '@chenfengyuan/vue-countdown'
 import { useRouteParams } from '@vueuse/router'
-import { formatPrice } from '~/utils/helper'
+import { getCreditCardNameByNumber, isExpirationDateValid, isValid } from 'creditcard.js'
+import { formatPrice, symbolWithPrice } from '~/utils/helper'
 import { useMerchantStore } from '~/store/merchant'
 import type { PaymentInfo } from '~/apis/order'
 import { findOrderPayment } from '~/apis/order'
 import { useCustomerStore } from '~/store/customer'
-// @ts-ignore
-import { getCreditCardNameByNumber, isValid, isExpirationDateValid } from 'creditcard.js'
-import {required} from "~/utils/formRules";
-import {worldpayPayment} from "~/apis/payment";
-
+// @ts-expect-error
+import { required } from '~/utils/formRules'
+import { worldpayPayment } from '~/apis/payment'
 
 const merchantStore = useMerchantStore()
 const customerStore = useCustomerStore()
@@ -71,16 +70,14 @@ watchThrottled(
   },
 )
 const validateCardNumber = (val: string) => {
-  if (!isValid(val) && val.length !== 19) {
+  if (!isValid(val) && val.length !== 19)
     return t('invalid_card_number')
-  }
 }
 
 const validateCardExpiry = (val: string) => {
   const [month, year] = val.split(' / ')
-  if (!isExpirationDateValid(month, year)) {
+  if (!isExpirationDateValid(month, year))
     return t('invalid_expiry_date')
-  }
 }
 
 const cvcRules = required(`${t('pleaseEnter')} CVC`)
@@ -103,9 +100,11 @@ const pay = async () => {
       }
       await worldpayPayment(Number(id.value), data)
       await router.replace(`/success/${id.value}`)
-    } catch (e: any) {
+    }
+    catch (e: any) {
       paymentError.value = e.message || e.data.message
-    } finally {
+    }
+    finally {
       btnLoading.value = false
     }
   }
@@ -115,7 +114,7 @@ const pay = async () => {
 <template>
   <div flex="" flex-col="" items-center="">
     <p mt-12 mb-5 font-bold text-7="">
-      {{ merchantStore.symbol + formatPrice(data.total) }}
+      {{ symbolWithPrice(data.total / 100) }}
     </p>
     <div>
       <VueCountdown v-if="data.remain_seconds !== 0" v-slot="{ minutes, seconds }" class="payment_countdown" :time="data.remain_seconds * 1000" :transform="transformSlotProps" @end="showModal = true">
@@ -135,7 +134,7 @@ const pay = async () => {
             :rules="[validateCardNumber]"
           >
             <template #prependInner>
-              <img :src="`/svgs/${brand}.svg`"  style="height: 30px"/>
+              <img :src="`/svgs/${brand}.svg`" style="height: 30px">
             </template>
           </va-input>
           <div flex gap-3>
@@ -147,14 +146,17 @@ const pay = async () => {
               :rules="[validateCardExpiry]"
             />
             <va-input
-              v-cardformat:formatCardCVC
-              v-model="formState.cvc"  placeholder="CVC" input-class="text-right" :rules="cvcRules"/>
+              v-model="formState.cvc"
+              v-cardformat:formatCardCVC placeholder="CVC" input-class="text-right" :rules="cvcRules"
+            />
           </div>
           <va-input v-model="user.name" input-class="text-right" :label="t('cardholder_name')" :rules="nameRules" />
-          <va-input v-model="user.postal_code" input-class="text-right" :label="t('postcode')" :rules="postcodeRules"/>
+          <va-input v-model="user.postal_code" input-class="text-right" :label="t('postcode')" :rules="postcodeRules" />
         </va-form>
       </div>
-      <div style="color: red">{{ paymentError }}</div>
+      <div style="color: red">
+        {{ paymentError }}
+      </div>
       <div class="payment-logo">
         <img src="/visa.png">
         <img src="/mastercard.png">
@@ -217,5 +219,4 @@ const pay = async () => {
 .w-100{
   width: 100% !important;
 }
-
 </style>

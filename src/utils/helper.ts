@@ -14,7 +14,7 @@ export const specificationLabel = (cart: CartItem) => {
 
 export const promotionLabels = (
   promotions: Record<number, PromotionWithType>,
-  symbol: string,
+  symbolWithPrice: (price: number, fractionDigits?: number) => string,
 ) => {
   const { t } = useI18n()
   const labels: string[][] = []
@@ -22,15 +22,15 @@ export const promotionLabels = (
     const promotion = promotions[promotionsKey]
     if (promotion.type === 5)
       continue
-    const total = symbol + formatPrice(promotion.promotion.price)
+    const total = symbolWithPrice(promotion.promotion.price / 100)
     switch (promotion.type) {
       case 2: {
-        const discount = `-${symbol}${formatPrice(promotion.promotion.discount_amount)}`
+        const discount = `-${symbolWithPrice(promotion.promotion.discount_amount / 100)}`
         labels.push([t('over_off', { total, discount }), discount])
         break
       }
       case 3: {
-        const discountAmount = `-${symbol}${formatPrice(promotion.promotion.discount_amount)}`
+        const discountAmount = `-${symbolWithPrice(promotion.promotion.discount_amount / 100)}`
         labels.push([
           t('over_off', { total, discount: `${(10 - promotion.promotion.discount) * 10}%` }),
           discountAmount,
@@ -39,6 +39,7 @@ export const promotionLabels = (
       }
     }
   }
+  console.log(labels)
   return labels
 }
 
@@ -58,9 +59,11 @@ export const formatPrice = (price: number, fractionDigits = 2) => {
   return (price / 100).toFixed(fractionDigits)
 }
 
-let symbol = ''
 export const symbolWithPrice = (price: number, fractionDigits = 2) => {
-  if (!symbol)
-    symbol = useMerchantStore().merchant?.local.symbol ?? ''
-  return `${symbol}${formatPrice(price, fractionDigits)}`
+  const merchantStore = useMerchantStore()
+  if (merchantStore.merchant === null)
+    return formatPrice(price, fractionDigits)
+  return merchantStore.merchant.local.lang === 'fr-FR'
+    ? `${price.toFixed(fractionDigits)} ${merchantStore.merchant.local.symbol}`
+    : `${merchantStore.merchant.local.symbol} ${price.toFixed(fractionDigits)}`
 }
