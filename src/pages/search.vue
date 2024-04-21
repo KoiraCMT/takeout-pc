@@ -12,7 +12,7 @@ watchThrottled(name, (val) => {
   if (val) {
     for (const categoryWithGoods in categoriesWithGoods.value) {
       categoriesWithGoods.value[categoryWithGoods as any].goods.forEach((item) => {
-        if (item.name.toLocaleLowerCase().includes(val))
+        if (item.name.toLocaleLowerCase().includes(val.toLocaleLowerCase()))
           goods.value.push(item)
       })
     }
