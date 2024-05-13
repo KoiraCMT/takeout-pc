@@ -30,6 +30,7 @@ export interface Local {
   time_zone: string
   lang: string
   length_unit: string
+  country_code: number
 }
 
 export interface RangeAndMode {

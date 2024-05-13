@@ -26,9 +26,9 @@ const appStore = useAppStore()
 const { isValidUKPostcode, formatUKPostcode } = usePostcode()
 
 const addressRules = required(`${t('pleaseEnter')} ${t('address')}`)
-const postcodeRules = [(val: string) => isValidUKPostcode(val) || t('invalid_postcode')]
+const postcodeRules = [(val: string) => merchantStore.merchant?.local.country_code !== 44 || isValidUKPostcode(val) || t('invalid_postcode')]
 watch(() => customerStore.customer.postcode, (val) => {
-  if (val)
+  if (val && merchantStore.merchant?.local.country_code === 44)
     customerStore.customer.postcode = formatUKPostcode(val)
 })
 const form = ref()
