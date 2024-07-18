@@ -139,11 +139,8 @@ const handleCheckout = () => {
 }
 
 const canCheckout = computed(() => {
-  return placeOrderData.payment_method !== PaymentMethod.None
-    && (
-      (cartStore.cart.type === OrderType.Delivery && (startingPrice.value <= cartStore.cart.total || merchantStore.delivery!.delivery_surcharge > 0))
-      || (cartStore.cart.type === OrderType.Collection && (merchantStore.delivery?.collection_charge ?? 0) <= cartStore.cart.total)
-    )
+  return (cartStore.cart.type === OrderType.Delivery && (startingPrice.value <= cartStore.cart.total || merchantStore.delivery!.delivery_surcharge > 0))
+      || (cartStore.cart.type === OrderType.Collection && (merchantStore.delivery?.collection_charge ? merchantStore.delivery.collection_charge : 0) <= cartStore.cart.total)
 })
 
 const onlineMinimumChargeTip = computed(() => {
@@ -157,7 +154,7 @@ const onlineMinimumChargeTip = computed(() => {
 })
 
 const startingCharge = computed(() => {
-  return symbolWithPrice(cartStore.cart.type === OrderType.Delivery ? startingPrice.value : (merchantStore.delivery?.collection_charge ?? 0))
+  return symbolWithPrice(cartStore.cart.type === OrderType.Delivery ? startingPrice.value / 100 : (merchantStore.delivery?.collection_charge ? merchantStore.delivery.collection_charge / 100 : 0))
 })
 
 const onlineVisible = ref(false)
@@ -333,7 +330,7 @@ watch(() => placeOrderData.payment_method, (val) => {
         </div>
         <div v-if="merchantStore.delivery?.delivery_surcharge > 0 && cartStore.cart.total < startingPrice" v-t="{ path: 'delivery_surcharge_tip', args: { money: symbolWithPrice(merchantStore.delivery?.delivery_surcharge / 100) } }" text-right text-red />
         <div flex flex-row-reverse mt-1>
-          <va-button text-color="white" :disabled="!canCheckout || onlineMinimumChargeTip !== ''" :loading="checkoutLoading" @click="handleCheckout">
+          <va-button text-color="white" :disabled="!canCheckout || onlineMinimumChargeTip !== '' || placeOrderData.payment_method === PaymentMethod.None" :loading="checkoutLoading" @click="handleCheckout">
             {{ canCheckout ? t('checkout') : `${t('order_at_least')}  ${startingCharge}` }}
           </va-button>
         </div>

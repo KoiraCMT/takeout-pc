@@ -63,6 +63,7 @@ export const useCartStore = defineStore('cart', () => {
     if (
       customerStore.customer.postcode
       && promotions[5]
+      && cart.value.distance_and_charge
       && cart.value.distance_and_charge.cost
       && cart.value.distance_and_charge.cost >= 0
       && cart.value.distance_and_charge.length === 0
