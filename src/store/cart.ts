@@ -71,7 +71,7 @@ export const useCartStore = defineStore('cart', () => {
       const postcodePromotions = promotions[5]
 
       for (const it of postcodePromotions.promotions!) {
-        if (it.postcode_prefixes.find(item => customerStore.customer.postcode.startsWith(item)))
+        if (it.price <= cart.value.total && it.postcode_prefixes.find(item => customerStore.customer.postcode.startsWith(item)))
           return true
       }
     }
