@@ -11,6 +11,12 @@ const { data: categoriesWithGoods, loading } = useRequest<CategoryWithGoods[]>(g
 
 const { menuWrapper, initScroll, menuIdx } = useIndexScroll()
 
+const extraWidth = computed(() => {
+  return categoriesWithGoods.value?.reduce((acc, item) => {
+    return acc + (item.icon?.length || 0) * 20
+  }, 0) || 0
+})
+
 watch(() => categoriesWithGoods.value, () => {
   nextTick(() => {
     initScroll(document.querySelectorAll('.menu-item'))
@@ -30,23 +36,28 @@ const clickMenu = (idx: number) => {
     <div ref="menuWrapper" mt-7 class="menu">
       <div inline-block>
         <div v-for="(item, idx) in categoriesWithGoods" :key="item.id" class="menu-item" @click="clickMenu(idx)">
-          <va-button :color="menuIdx === idx ? 'primary' : '#EDECEB'" :text-color="menuIdx === idx ? 'white' : '' " mr-4 px-10 out round>
+          <va-button
+            :color="menuIdx === idx ? 'primary' : '#EDECEB'"
+            :text-color="menuIdx === idx ? 'white' : '' "
+            mr-4 px-10 out round
+          >
             <template v-if="item.icon">
               <template v-for="it in item.icon">
                 <template v-if="it.indexOf('.') > -1">
                   <img
-                    v-for="idx in parseInt(it.split('.')[1])"
-                    :key="idx"
+                    v-for="ix in parseInt(it.split('.')[1])"
+                    :key="ix"
                     :src="`/icons/${it.split('.')[0]}.svg`"
-                    width="20"
+                    w-20px
                   >
                 </template>
-                <img v-else :key="it" :src="`/icons/${it}.svg`" width="20" alt="">
+                <img v-else :key="it" :src="`/icons/${it}.svg`" w-20px alt="">
               </template>
             </template>
             {{ item.name }}
           </va-button>
         </div>
+        <div inline-block :style="{ width: `${extraWidth}px` }" />
       </div>
     </div>
 
@@ -63,7 +74,10 @@ const clickMenu = (idx: number) => {
 .menu {
   overflow: hidden;
   white-space: nowrap;
+  position: relative;
+  width: 100%;
 }
+
 .menu-item {
   display: inline-block;
 }

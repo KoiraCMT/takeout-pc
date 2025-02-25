@@ -1,10 +1,12 @@
 import BScroll from '@better-scroll/core'
 import MouseWheel from '@better-scroll/mouse-wheel'
 import ScrollBar from '@better-scroll/scroll-bar'
+import ObserveImage from '@better-scroll/observe-image'
 
 export function useIndexScroll() {
   BScroll.use(MouseWheel)
   BScroll.use(ScrollBar)
+  BScroll.use(ObserveImage)
 
   const menuWrapper = ref<HTMLElement>()
   let menuScroll: BScroll
@@ -17,9 +19,11 @@ export function useIndexScroll() {
       scrollY: false,
       mouseWheel: true,
       click: true,
+      observeImage: true,
     })
 
     menuList = menuItems
+    menuScroll.refresh()
   }
   const menuRefresh = (idx: number) => {
     const menu = menuList[idx] as HTMLElement
