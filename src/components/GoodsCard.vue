@@ -98,7 +98,7 @@ const modalVisible = ref(false)
     <p v-if="merchantStore.merchant?.show_chinese && goods.chinese" mt-1>
       {{ goods.chinese }}
     </p>
-    <small v-if="goods.description" mt-1>
+    <small v-if="goods.description" mt-1 whitespace-pre-line>
       {{ goods.description }}
     </small>
 
