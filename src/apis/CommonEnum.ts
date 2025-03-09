@@ -58,6 +58,7 @@ export enum PromotionType {
   Discount,
   Postage,
   PostcodePrefix,
+  Payment,
 }
 
 export enum PaymentMethod {

@@ -7,6 +7,7 @@ export interface Promotion {
   discount_amount: number
   postcode_prefixes: string[]
   distance: number
+  payment_method: number
 }
 
 export interface Gift {

@@ -17,6 +17,7 @@ export function useCost() {
     }
     return 0
   })
+
   const goodsWithPromotionPrice = computed<number>(() => {
     return (
       cartStore.cart.total

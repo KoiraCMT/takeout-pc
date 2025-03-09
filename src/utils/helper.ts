@@ -15,13 +15,30 @@ export const specificationLabel = (cart: CartItem) => {
 export const promotionLabels = (
   promotions: Record<number, PromotionWithType>,
   symbolWithPrice: (price: number, fractionDigits?: number) => string,
+  paymentMethod: number,
+  t: any,
+  goodsTotal: number,
 ) => {
-  const { t } = useI18n()
   const labels: string[][] = []
   for (const promotionsKey in promotions) {
     const promotion = promotions[promotionsKey]
     if (promotion.type === 5)
       continue
+
+    if (promotion.type === 6 && paymentMethod) {
+      const p = promotion.promotions?.findLast((it) => {
+        return it.payment_method === paymentMethod && goodsTotal >= it.price
+      })
+      if (p) {
+        const discountAmount = `-${symbolWithPrice(p.discount_amount / 100)}`
+        labels.push([
+          paymentMethod === 1 ? t('online_discount') : t('cash_discount'),
+          discountAmount,
+        ])
+      }
+      continue
+    }
+
     const total = symbolWithPrice(promotion.promotion.price / 100)
     switch (promotion.type) {
       case 2: {
@@ -39,7 +56,6 @@ export const promotionLabels = (
       }
     }
   }
-  console.log(labels)
   return labels
 }
 

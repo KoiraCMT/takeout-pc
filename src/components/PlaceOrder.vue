@@ -51,8 +51,6 @@ const handleConfirm = () => {
 loadDistanceAndCharge()
 const { serviceCharge, onlinePaymentFee, wrapTotal, startingPrice } = useCost()
 
-const promotions = computed(() => promotionLabels(cartStore.cart.promotions, symbolWithPrice))
-
 const placeOrderData = reactive<StoreOrder>({
   type: cartStore.cart.type!,
   online_payment_method: 'stripe',
@@ -62,6 +60,10 @@ const placeOrderData = reactive<StoreOrder>({
   gift_index: 0,
   is_book: 0,
 })
+const promotions = computed(() => {
+  return promotionLabels(cartStore.cart.promotions, symbolWithPrice, placeOrderData.payment_method, t, cartStore.cart.total ?? 0)
+})
+
 const tabIndex = ref(!cartStore.cart?.type ? 0 : cartStore.cart.type - 1)
 watch(() => tabIndex.value, (val) => {
   cartStore.cart.type = (val + 1) as OrderType
@@ -73,7 +75,15 @@ watch(() => placeOrderData.note, (val) => {
   if (val.length > noteLength)
     placeOrderData.note = val.substr(0, 100)
 })
-const total = wrapTotal(toRef(placeOrderData, 'payment_method'))
+const total = computed(() => {
+  const pd = cartStore.cart.promotions[6]?.promotions?.findLast(
+    p => p.payment_method === placeOrderData.payment_method && cartStore.cart.total >= p.price,
+  )?.discount_amount ?? 0
+  // if (pd)
+  return wrapTotal(toRef(placeOrderData, 'payment_method')).value - pd
+
+  // return wrapTotal(toRef(placeOrderData, 'payment_method')).value
+})
 
 let timer: NodeJS.Timer
 const updateDeliveryTimesIntervalMinute = () => {

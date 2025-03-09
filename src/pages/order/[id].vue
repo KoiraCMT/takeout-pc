@@ -13,7 +13,7 @@ const { data: order, loading } = useRequest(showOrder, {
   defaultParams: [id.value as string],
 })
 const merchantStore = useMerchantStore()
-const promotions = computed(() => promotionLabels(order.value?.order_detail?.promotion_content ?? [], symbolWithPrice))
+const promotions = computed(() => promotionLabels(order.value?.order_detail?.promotion_content ?? [], symbolWithPrice, order.value?.payment_method ?? 0, t))
 </script>
 
 <template>
