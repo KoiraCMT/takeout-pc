@@ -20,17 +20,26 @@ export const promotionLabels = (
   goodsTotal: number,
 ) => {
   const labels: string[][] = []
+  console.log(promotions)
   for (const promotionsKey in promotions) {
     const promotion = promotions[promotionsKey]
+
     if (promotion.type === 5)
       continue
 
     if (promotion.type === 6 && paymentMethod) {
       const p = promotion.promotions?.findLast((it) => {
+        console.log(it.payment_method === paymentMethod, goodsTotal, it.price)
         return it.payment_method === paymentMethod && goodsTotal >= it.price
       })
+      console.log(p)
       if (p) {
-        const discountAmount = `-${symbolWithPrice(p.discount_amount / 100)}`
+        const discountAmount
+        = `-${
+         symbolWithPrice(
+          (p.discount_amount + (p.discount ? (goodsTotal * (10 - p.discount)) / 10 : 0))
+            / 100,
+        )}`
         labels.push([
           paymentMethod === 1 ? t('online_discount') : t('cash_discount'),
           discountAmount,

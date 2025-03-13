@@ -5,15 +5,12 @@ import { OrderType } from '~/apis/CommonEnum'
 import { showOrder } from '~/apis/order'
 import { orderStatusLabel } from '~/uses/useLabel'
 import { promotionLabels, specificationLabel, symbolWithPrice } from '~/utils/helper'
-import { useMerchantStore } from '~/store/merchant'
-import { formatPrice } from '~/apis/goods'
 const { t } = useI18n()
 const id = useRouteParams('id')
 const { data: order, loading } = useRequest(showOrder, {
   defaultParams: [id.value as string],
 })
-const merchantStore = useMerchantStore()
-const promotions = computed(() => promotionLabels(order.value?.order_detail?.promotion_content ?? [], symbolWithPrice, order.value?.payment_method ?? 0, t))
+const promotions = computed(() => promotionLabels(order.value?.order_detail?.promotion_content ?? [], symbolWithPrice, order.value?.payment_method ?? 0, t, order.value?.order_detail.goods_total ?? 0))
 </script>
 
 <template>

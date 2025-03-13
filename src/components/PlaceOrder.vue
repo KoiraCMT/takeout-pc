@@ -78,9 +78,10 @@ watch(() => placeOrderData.note, (val) => {
 const total = computed(() => {
   const pd = cartStore.cart.promotions[6]?.promotions?.findLast(
     p => p.payment_method === placeOrderData.payment_method && cartStore.cart.total >= p.price,
-  )?.discount_amount ?? 0
+  )
+
   // if (pd)
-  return wrapTotal(toRef(placeOrderData, 'payment_method')).value - pd
+  return wrapTotal(toRef(placeOrderData, 'payment_method')).value - (pd?.discount_amount ?? 0) - (pd?.discount ? (cartStore.cart.total * (10 - pd.discount)) / 10 : 0)
 
   // return wrapTotal(toRef(placeOrderData, 'payment_method')).value
 })
