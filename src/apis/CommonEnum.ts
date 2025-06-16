@@ -33,7 +33,7 @@ export enum ShowOrderState {
 export enum DayOfWeek {
   Sunday,
   Monday,
-  TuesDay,
+  Tuesday,
   Wednesday,
   Thursday,
   Friday,
