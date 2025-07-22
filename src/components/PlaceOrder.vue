@@ -159,7 +159,7 @@ const onlineMinimumChargeTip = computed(() => {
     && merchantStore.paymentConfig!.online_minimum_charge
     && cartStore.cart.total < merchantStore.paymentConfig!.online_minimum_charge
   )
-    return t('online_minimum_charge_tip', { total: symbolWithPrice(merchantStore.paymentConfig?.online_minimum_charge ?? 0) })
+    return t('online_minimum_charge_tip', { total: symbolWithPrice((merchantStore.paymentConfig?.online_minimum_charge ?? 0) / 100) })
 
   return ''
 })
