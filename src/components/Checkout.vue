@@ -19,7 +19,7 @@ const emptyVisible = ref(false)
 <template>
   <va-modal v-model="appStore.cartVisible" max-width="1200px">
     <template #content>
-      <va-modal v-model="emptyVisible" :message="t('empty_cart')" :title="t('empty')" @ok="handleEmpty" />
+      <va-modal v-model="emptyVisible" :message="t('empty_cart')" :title="t('empty')" :ok-text="t('confirm')" :cancel-text="t('cancel')" @ok="handleEmpty" />
       <div flex style="max-width: 1200px">
         <div pl-5 style="width: 480px" flex flex-col>
           <div flex mb-10 justify-between items-end>
