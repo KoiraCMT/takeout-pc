@@ -23,6 +23,7 @@ postcode: 'Código postal'
 town: Ciudad
 address: Dirección
 invalid_postcode: 'Código postal inválido'
+invalid_address_format: 'Por favor, ingresa una dirección válida (nombre de calle + número).'
 subtotal: Subtotal
 total: Total
 over_off: '{discount} de descuento, más de {total}'

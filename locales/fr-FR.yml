@@ -23,6 +23,7 @@ postcode: Code postal
 town: Ville
 address: Adresse
 invalid_postcode: Code postal invalide
+invalid_address_format: Veuillez saisir une adresse valide (nom de rue + numéro).
 subtotal: Sous - Total
 total: Total
 over_off: '{discount} de réduction, pour plus de {total}'

@@ -6,6 +6,7 @@ import { useMerchantStore } from '~/store/merchant'
 import { MerchantSupportedMode, OpenState, OrderType, PaymentMethod } from '~/apis/CommonEnum.js'
 import { useCustomerStore } from '~/store/customer'
 import { required } from '~/utils/formRules'
+import { isNumericOnlyAddress } from '~/utils/address'
 import { usePostcode } from '~/uses/usePostcode'
 import type { DistanceAndCharge } from '~/apis/customer'
 import { promotionLabels, symbolWithPrice } from '~/utils/helper'
@@ -25,7 +26,10 @@ const customerStore = useCustomerStore()
 const appStore = useAppStore()
 const { isValidUKPostcode, formatUKPostcode } = usePostcode()
 
-const addressRules = required(`${t('pleaseEnter')} ${t('address')}`)
+const addressRules = [
+  ...required(`${t('pleaseEnter')} ${t('address')}`),
+  (val: string) => !isNumericOnlyAddress(val || '') || t('invalid_address_format'),
+]
 const postcodeRules = [(val: string) => merchantStore.merchant?.local.country_code !== 44 || isValidUKPostcode(val) || t('invalid_postcode')]
 watch(() => customerStore.customer.postcode, (val) => {
   if (val && merchantStore.merchant?.local.country_code === 44)
@@ -45,6 +49,11 @@ const loadDistanceAndCharge = () => {
 
 const { run, loading: addressLoading } = customerStore.updateAddress()
 const handleConfirm = () => {
+  if (isNumericOnlyAddress(customerStore.customer.address || '')) {
+    toast.warning(t('invalid_address_format'))
+    return
+  }
+
   if (form.value!.validate())
     run().then(() => loadDistanceAndCharge())
 }
