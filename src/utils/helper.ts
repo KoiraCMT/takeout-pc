@@ -3,6 +3,19 @@ import type { PromotionWithType } from '~/apis/promotion'
 import type { SpecificationOption } from '~/apis/goods'
 import { useMerchantStore } from '~/store/merchant'
 
+export function formatOptionalChinese(chinese?: string | null) {
+  if (chinese == null)
+    return ''
+
+  const normalized = `${chinese}`.trim()
+  return normalized === 'null' || normalized === 'undefined' ? '' : normalized
+}
+
+export function joinNameWithChinese(name: string, chinese?: string | null) {
+  const formattedChinese = formatOptionalChinese(chinese)
+  return formattedChinese ? `${name} ${formattedChinese}` : name
+}
+
 export const specificationLabel = (cart: CartItem) => {
   if (cart.specifications) {
     return cart.specifications

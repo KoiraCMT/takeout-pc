@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRequest } from 'vue-request'
 import { sum, throttle } from 'lodash'
-import { formatNeedSelectedLabel, formatPrice, symbolWithPrice } from '~/utils/helper'
+import { formatNeedSelectedLabel, formatPrice, joinNameWithChinese, symbolWithPrice } from '~/utils/helper'
 import type { CartItem } from '~/apis/cart'
 import { useMerchantStore } from '~/store/merchant'
 import { useCartStore } from '~/store/cart'
@@ -199,13 +199,13 @@ const addToCart = throttle(async () => {
     <template #content>
       <div flex justify-between items-center style="width: 600px">
         <div>
-          {{ goods.name + (merchantStore.merchant?.show_chinese && goods.chinese ? ` ${goods.chinese}` : '') }}
+          {{ merchantStore.merchant?.show_chinese ? joinNameWithChinese(goods.name, goods.chinese) : goods.name }}
         </div>
         <button i-carbon-close class="close-btn" @click="show = false" />
       </div>
       <div v-if="selectedContent.length > 0" pt-2 flex flex-wrap>
         <div v-for="content in selectedContent" :key="content.contentId" class="selected-content">
-          {{ `${content.name}${content.chinese} x${content.count}` }}
+          {{ `${joinNameWithChinese(content.name, content.chinese)} x${content.count}` }}
           <div cursor-pointer class="btn" i-carbon-close-outline @click="removeContent(content)" />
         </div>
       </div>
@@ -228,7 +228,7 @@ const addToCart = throttle(async () => {
             disabled: isDisabled(specifications[active]) && !isSelected(specifications[active].id, item.id),
           }"
         >
-          {{ item.name + item.chinese }}
+          {{ joinNameWithChinese(item.name, item.chinese) }}
           <span v-if="item.price > 0" class="font-emphasize">
             +{{ formatPrice(item.price) }}
           </span>

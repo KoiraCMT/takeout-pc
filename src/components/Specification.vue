@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRequest } from 'vue-request'
 import { throttle } from 'lodash'
-import { formatNeedSelectedLabel, symbolWithPrice } from '~/utils/helper'
+import { formatNeedSelectedLabel, joinNameWithChinese, symbolWithPrice } from '~/utils/helper'
 import type { CartItem } from '~/apis/cart'
 import { useMerchantStore } from '~/store/merchant'
 import type { SpecificationContent, SpecificationOption } from '~/apis/goods'
@@ -175,7 +175,7 @@ const removeFromCart = throttle(async () => {
             <template v-if="goods.icon">
               <img v-for="it in goods.icon" :key="it" :src="`/icons/${it}.svg`" width="20">
             </template>
-            {{ goods.name + (merchantStore.merchant?.show_chinese && goods.chinese ? ` ${goods.chinese}` : '') }}
+            {{ merchantStore.merchant?.show_chinese ? joinNameWithChinese(goods.name, goods.chinese) : goods.name }}
           </div>
           <div i-carbon-close class="close-btn" @click="show = false" />
         </div>
