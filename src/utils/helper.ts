@@ -41,17 +41,23 @@ export const promotionLabels = (
       continue
 
     if (promotion.type === 6 && paymentMethod) {
-      const p = promotion.promotions?.findLast((it) => {
+      const selectedPromotion = promotion.promotion?.payment_method === paymentMethod
+        ? promotion.promotion
+        : promotion.promotions?.findLast((it) => {
         console.log(it.payment_method === paymentMethod, goodsTotal, it.price)
         return it.payment_method === paymentMethod && goodsTotal >= it.price
       })
-      console.log(p)
-      if (p) {
+      console.log(selectedPromotion)
+      if (selectedPromotion) {
+        const discountAmountValue = promotion.promotion?.payment_method === paymentMethod
+          ? selectedPromotion.discount_amount > 0
+              ? selectedPromotion.discount_amount
+              : (selectedPromotion.discount ? (goodsTotal * (10 - selectedPromotion.discount)) / 10 : 0)
+          : selectedPromotion.discount_amount + (selectedPromotion.discount ? (goodsTotal * (10 - selectedPromotion.discount)) / 10 : 0)
         const discountAmount
         = `-${
          symbolWithPrice(
-          (p.discount_amount + (p.discount ? (goodsTotal * (10 - p.discount)) / 10 : 0))
-            / 100,
+          discountAmountValue / 100,
         )}`
         labels.push([
           paymentMethod === 1 ? t('online_discount') : t('cash_discount'),
