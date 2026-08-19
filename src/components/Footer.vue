@@ -1,11 +1,63 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { DayOfWeek } from '~/apis/CommonEnum'
+import { DayOfWeek, MerchantSupportedMode } from '~/apis/CommonEnum'
 import { useMerchantStore } from '~/store/merchant'
 
 const merchantStore = useMerchantStore()
 const active = ref(0)
 const { t } = useI18n()
+
+const showCollection = computed(() => {
+  return merchantStore.merchant?.opening_hour_with_delivery_mode.some((it) => {
+    return it.data?.some((item) => {
+      return item.mode === MerchantSupportedMode.All || item.mode === MerchantSupportedMode.Collection
+    })
+  })
+})
+const showDelivery = computed(() => {
+  return merchantStore.merchant?.opening_hour_with_delivery_mode.some((it) => {
+    return it.data?.some((item) => {
+      return item.mode === MerchantSupportedMode.All || item.mode === MerchantSupportedMode.Delivery
+    })
+  })
+})
+
+const deliveryOpeningTimes = ref<string[][][]>([])
+const collectionOpeningTimes = ref<string[][][]>([])
+watchEffect(() => {
+  const merchant = merchantStore.merchant
+  if (merchant?.opening_hour_with_delivery_mode) {
+    for (let i = 0; i < merchant.opening_hour_with_delivery_mode.length; i++) {
+      const currentDay = merchant.opening_hour_with_delivery_mode[i]
+      const day = currentDay.day
+      deliveryOpeningTimes.value[day] = []
+      collectionOpeningTimes.value[day] = []
+      if (currentDay.data) {
+        for (let j = 0; j < currentDay.data.length; j++) {
+          const currentData = currentDay.data[j]
+          if (currentData.mode === MerchantSupportedMode.All || currentData.mode === MerchantSupportedMode.Delivery) {
+            const list = deliveryOpeningTimes.value[day]
+            const pre = list[list.length - 1]
+            if (pre && pre[1] === currentData.range[0])
+              pre[1] = currentData.range[1]
+            else
+              list.push(currentData.range.map(it => it.toString()))
+          }
+          if (currentData.mode === MerchantSupportedMode.All || currentData.mode === MerchantSupportedMode.Collection) {
+            const list = collectionOpeningTimes.value[day]
+            const pre = list[list.length - 1]
+            if (pre && pre[1] === currentData.range[0])
+              pre[1] = currentData.range[1]
+            else
+              list.push(currentData.range.map(it => it.toString()))
+          }
+        }
+      }
+    }
+  }
+})
+
+const displayDelivery = computed(() => showDelivery.value && (!showCollection.value || active.value === 0))
 </script>
 
 <template>
@@ -31,8 +83,11 @@ const { t } = useI18n()
         <h2 v-t="'opening_hours'" color-orange text-5 mb-4 />
         <va-tabs v-model="active">
           <template #tabs>
-            <va-tab v-for="it in ['delivery', 'collection']" :key="it">
-              {{ t(it) }}
+            <va-tab v-if="showDelivery">
+              {{ t('delivery') }}
+            </va-tab>
+            <va-tab v-if="showCollection">
+              {{ t('collection') }}
             </va-tab>
           </template>
         </va-tabs>
@@ -42,12 +97,22 @@ const { t } = useI18n()
               {{ t(DayOfWeek[item.day]) }}:
             </div>
             <div>
-              <div v-if="item.data === null">
-                --
-              </div>
-              <div v-else>
-                {{ item.data.filter(it => it.mode === 'all' || (active === 0 && it.mode === 'delivery' || active === 1 && it.mode === 'collection')).map(it => it.range.join(' ~ ')).join(',') }}
-              </div>
+              <template v-if="displayDelivery">
+                <div v-if="deliveryOpeningTimes[item.day]?.length === 0">
+                  --
+                </div>
+                <div v-for="(it, index) in deliveryOpeningTimes[item.day]" v-else :key="index">
+                  {{ it.join(' ~ ') }}
+                </div>
+              </template>
+              <template v-else>
+                <div v-if="collectionOpeningTimes[item.day]?.length === 0">
+                  --
+                </div>
+                <div v-for="(it, index) in collectionOpeningTimes[item.day]" v-else :key="index">
+                  {{ it.join(' ~ ') }}
+                </div>
+              </template>
             </div>
           </div>
         </div>
