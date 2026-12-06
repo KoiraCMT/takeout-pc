@@ -24,22 +24,37 @@ merchantStore.loadDelivery()
 merchantStore.loadPaymentConfig()
 const customerStore = useCustomerStore()
 const appStore = useAppStore()
-const { isValidUKPostcode, formatUKPostcode } = usePostcode()
+const { isValidUKPostcode, formatUKPostcode, isValidPostcodeByPattern, formatPostcodeByPattern } = usePostcode()
 
 const addressRules = [
   ...required(`${t('pleaseEnter')} ${t('address')}`),
   (val: string) => !isNumericOnlyAddress(val || '') || t('invalid_address_format'),
 ]
-const postcodeRules = [(val: string) => merchantStore.merchant?.local.country_code !== 44 || isValidUKPostcode(val) || t('invalid_postcode')]
+const postcodePattern = computed(() => merchantStore.merchant?.local.postcode_pattern)
+const postcodeRules = [
+  (val: string) => {
+    if (merchantStore.merchant?.local.country_code === 44)
+      return isValidUKPostcode(val) || t('invalid_postcode')
+    if (postcodePattern.value)
+      return isValidPostcodeByPattern(val, postcodePattern.value) || t('invalid_postcode')
+    return true
+  },
+]
 watch(() => customerStore.customer.postcode, (val) => {
-  if (val && merchantStore.merchant?.local.country_code === 44)
+  if (!val)
+    return
+  if (merchantStore.merchant?.local.country_code === 44)
     customerStore.customer.postcode = formatUKPostcode(val)
+  else if (postcodePattern.value)
+    customerStore.customer.postcode = formatPostcodeByPattern(val)
 })
 const form = ref()
 
 const distanceAndCharge = ref<DistanceAndCharge | null>(null)
 const loadDistanceAndCharge = () => {
   if (cartStore.cart.type === OrderType.Delivery && customerStore.customer.address && customerStore.customer.postcode) {
+    if (postcodePattern.value && !isValidPostcodeByPattern(customerStore.customer.postcode, postcodePattern.value))
+      return
     customerStore.getDistanceAndCharge().then((res) => {
       distanceAndCharge.value = res
       cartStore.cart.distance_and_charge = res

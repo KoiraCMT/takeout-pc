@@ -31,6 +31,7 @@ export interface Local {
   lang: string
   length_unit: string
   country_code: number
+  postcode_pattern?: string
 }
 
 export interface RangeAndMode {

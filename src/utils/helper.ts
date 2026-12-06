@@ -107,7 +107,14 @@ export const symbolWithPrice = (price: number, fractionDigits = 2) => {
   const merchantStore = useMerchantStore()
   if (merchantStore.merchant === null)
     return formatPrice(price, fractionDigits)
-  return merchantStore.merchant.local.lang === 'fr-FR'
+  return merchantStore.merchant.local.lang.startsWith('fr')
     ? `${price.toFixed(fractionDigits)} ${merchantStore.merchant.local.symbol}`
     : `${merchantStore.merchant.local.symbol} ${price.toFixed(fractionDigits)}`
+}
+
+// Stripe Elements 只支持 fr / fr-FR 等有限的语言码，fr-BE 需要映射
+export const toStripeLocale = (lang?: string) => {
+  if (!lang)
+    return 'en'
+  return lang === 'fr-BE' ? 'fr-FR' : lang
 }

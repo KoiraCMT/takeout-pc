@@ -3,7 +3,7 @@ import { StripeElement, StripeElements } from 'vue-stripe-js'
 import type { PaymentIntentResult, StripeElementChangeEvent } from '@stripe/stripe-js'
 import { useRouteParams } from '@vueuse/router'
 import VueCountdown from '@chenfengyuan/vue-countdown'
-import { symbolWithPrice } from '../../../utils/helper'
+import { symbolWithPrice, toStripeLocale } from '../../../utils/helper'
 import { formatPrice } from '~/apis/goods'
 import type { Stripe } from '~/apis/payment'
 import { stripeComplete, stripePayment } from '~/apis/payment'
@@ -34,7 +34,7 @@ function transformSlotProps(props: Record<string, number>) {
 }
 
 const instanceOptions = {
-  locale: merchantStore.merchant?.local.lang || 'en',
+  locale: toStripeLocale(merchantStore.merchant?.local.lang),
 }
 
 const cardOptions = {

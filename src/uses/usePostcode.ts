@@ -17,8 +17,26 @@ export function usePostcode() {
     return val
   }
 
+  // 国家配置里的 postcode_pattern（不含分隔符），例如比利时 '^\d{4}$'
+  const isValidPostcodeByPattern = (val: string, pattern?: string): boolean => {
+    if (!pattern)
+      return true
+    try {
+      return new RegExp(pattern).test(val)
+    }
+    catch {
+      return true
+    }
+  }
+
+  const formatPostcodeByPattern = (val: string): string => {
+    return val.replace(/[^0-9A-Za-z]/g, '').toUpperCase()
+  }
+
   return {
     isValidUKPostcode,
     formatUKPostcode,
+    isValidPostcodeByPattern,
+    formatPostcodeByPattern,
   }
 }
