@@ -103,13 +103,28 @@ export const formatPrice = (price: number, fractionDigits = 2) => {
   return (price / 100).toFixed(fractionDigits)
 }
 
+// 按语言格式化金额（小数分隔符、千分位），失败时回退到 toFixed
+export const formatAmount = (price: number, fractionDigits = 2, lang = 'en') => {
+  try {
+    return new Intl.NumberFormat(lang, {
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits,
+    }).format(price)
+  }
+  catch {
+    return price.toFixed(fractionDigits)
+  }
+}
+
 export const symbolWithPrice = (price: number, fractionDigits = 2) => {
   const merchantStore = useMerchantStore()
   if (merchantStore.merchant === null)
     return formatPrice(price, fractionDigits)
-  return merchantStore.merchant.local.lang.startsWith('fr')
-    ? `${price.toFixed(fractionDigits)} ${merchantStore.merchant.local.symbol}`
-    : `${merchantStore.merchant.local.symbol} ${price.toFixed(fractionDigits)}`
+  const { lang, symbol } = merchantStore.merchant.local
+  const amount = formatAmount(price, fractionDigits, lang)
+  return lang.startsWith('fr')
+    ? `${amount} ${symbol}`
+    : `${symbol} ${amount}`
 }
 
 // Stripe Elements 只支持 fr / fr-FR 等有限的语言码，fr-BE 需要映射
