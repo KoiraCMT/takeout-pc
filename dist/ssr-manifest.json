@@ -29,6 +29,12 @@
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
+  "locales/fr-BE.yml": [
+    "/assets/MaterialIcons-Regular.e69d687a.eot",
+    "/assets/MaterialIcons-Regular.5743ed3d.woff2",
+    "/assets/MaterialIcons-Regular.11ec382a.woff",
+    "/assets/MaterialIcons-Regular.29c11fa5.ttf"
+  ],
   "locales/fr-FR.yml": [
     "/assets/MaterialIcons-Regular.e69d687a.eot",
     "/assets/MaterialIcons-Regular.5743ed3d.woff2",
@@ -2363,139 +2369,139 @@
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
-  "assets/app.fd5eb73e.js-unocss-hash.css": [
+  "assets/app.21a57ccd.js-unocss-hash.css": [
     "/assets/MaterialIcons-Regular.e69d687a.eot",
     "/assets/MaterialIcons-Regular.5743ed3d.woff2",
     "/assets/MaterialIcons-Regular.11ec382a.woff",
     "/assets/MaterialIcons-Regular.29c11fa5.ttf"
   ],
   "src/layouts/404.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/404.45e0b63c.js"
+    "/assets/404.4107bd9b.js"
   ],
   "src/layouts/404.vue": [
-    "/assets/404.45e0b63c.js"
+    "/assets/404.4107bd9b.js"
   ],
   "src/pages/search.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/search.a912d10e.js"
+    "/assets/search.1f645235.js"
   ],
   "src/pages/search.vue": [
-    "/assets/search.a912d10e.js"
+    "/assets/search.1f645235.js"
   ],
   "node_modules/@better-scroll/pull-up/dist/pull-up.esm.js": [
-    "/assets/orders.cf1515ba.js",
+    "/assets/orders.629f6c2a.js",
     "/assets/orders.b938d8bc.css"
   ],
   "node_modules/@better-scroll/observe-dom/dist/observe-dom.esm.js": [
-    "/assets/orders.cf1515ba.js",
+    "/assets/orders.629f6c2a.js",
     "/assets/orders.b938d8bc.css"
   ],
   "src/pages/orders.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/orders.cf1515ba.js",
+    "/assets/orders.629f6c2a.js",
     "/assets/orders.b938d8bc.css"
   ],
   "src/pages/orders.vue?vue&type=style&index=0&scoped=fdf4f37f&lang.css": [
-    "/assets/orders.cf1515ba.js",
+    "/assets/orders.629f6c2a.js",
     "/assets/orders.b938d8bc.css"
   ],
   "src/pages/orders.vue": [
-    "/assets/orders.cf1515ba.js",
+    "/assets/orders.629f6c2a.js",
     "/assets/orders.b938d8bc.css"
   ],
   "src/pages/notes.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/notes.465b9f95.js"
+    "/assets/notes.5958e5dd.js"
   ],
   "src/pages/notes.vue": [
-    "/assets/notes.465b9f95.js"
+    "/assets/notes.5958e5dd.js"
   ],
   "src/pages/[...all].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_...all_.61e86ab9.js"
+    "/assets/_...all_.698823d2.js"
   ],
   "../../../../../@vite-plugin-pages/route-block": [
-    "/assets/_...all_.61e86ab9.js"
+    "/assets/_...all_.698823d2.js"
   ],
   "src/pages/[...all].vue": [
-    "/assets/_...all_.61e86ab9.js"
+    "/assets/_...all_.698823d2.js"
   ],
   "src/uses/useLabel.ts": [
-    "/assets/_id_.77cb9c4b.js",
+    "/assets/_id_.b2647e88.js",
     "/assets/_id_.945e9f88.css"
   ],
   "src/pages/order/[id].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_id_.77cb9c4b.js",
+    "/assets/_id_.b2647e88.js",
     "/assets/_id_.945e9f88.css"
   ],
   "src/pages/order/[id].vue?vue&type=style&index=0&scoped=5ffee2cc&lang.css": [
-    "/assets/_id_.77cb9c4b.js",
+    "/assets/_id_.b2647e88.js",
     "/assets/_id_.945e9f88.css"
   ],
   "src/pages/order/[id].vue": [
-    "/assets/_id_.77cb9c4b.js",
+    "/assets/_id_.b2647e88.js",
     "/assets/_id_.945e9f88.css"
   ],
   "node_modules/@vueuse/router/index.mjs": [
-    "/assets/index.f0d0037e.js"
+    "/assets/index.15f1f375.js"
   ],
   "../../../../../success.png": [
-    "/assets/_id_.91e5bb59.js"
+    "/assets/_id_.6aed1480.js"
   ],
   "src/pages/success/[id].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_id_.91e5bb59.js"
+    "/assets/_id_.6aed1480.js"
   ],
   "src/pages/success/[id].vue": [
-    "/assets/_id_.91e5bb59.js"
+    "/assets/_id_.6aed1480.js"
   ],
   "node_modules/vue-stripe-js/dist/vue-stripe.es.js": [
-    "/assets/_id_.9c498e61.js",
-    "/assets/_id_.64d96d78.css"
+    "/assets/_id_.15f4bb51.js",
+    "/assets/_id_.32d5bae3.css"
   ],
   "src/pages/payment/stripe/[id].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_id_.9c498e61.js",
-    "/assets/_id_.64d96d78.css"
+    "/assets/_id_.15f4bb51.js",
+    "/assets/_id_.32d5bae3.css"
   ],
-  "src/pages/payment/stripe/[id].vue?vue&type=style&index=0&scoped=75c45d43&lang.css": [
-    "/assets/_id_.9c498e61.js",
-    "/assets/_id_.64d96d78.css"
+  "src/pages/payment/stripe/[id].vue?vue&type=style&index=0&scoped=a72ffc25&lang.css": [
+    "/assets/_id_.15f4bb51.js",
+    "/assets/_id_.32d5bae3.css"
   ],
   "src/pages/payment/stripe/[id].vue": [
-    "/assets/_id_.9c498e61.js",
-    "/assets/_id_.64d96d78.css"
+    "/assets/_id_.15f4bb51.js",
+    "/assets/_id_.32d5bae3.css"
   ],
   "../../../../../visa.png": [
-    "/assets/payment.36cc978c.js"
+    "/assets/payment.6668eb5d.js"
   ],
   "../../../../../mastercard.png": [
-    "/assets/payment.36cc978c.js"
+    "/assets/payment.6668eb5d.js"
   ],
   "../../../../../jcb.png": [
-    "/assets/payment.36cc978c.js"
+    "/assets/payment.6668eb5d.js"
   ],
   "../../../../../am-ex.png": [
-    "/assets/payment.36cc978c.js"
+    "/assets/payment.6668eb5d.js"
   ],
   "node_modules/@chenfengyuan/vue-countdown/dist/vue-countdown.esm.js": [
-    "/assets/payment.36cc978c.js"
+    "/assets/payment.6668eb5d.js"
   ],
   "src/apis/payment.ts": [
-    "/assets/payment.36cc978c.js"
+    "/assets/payment.6668eb5d.js"
   ],
   "\u0000/Users/echochiang/code/takeout/takeout_pc/node_modules/creditcard.js/dist/creditcard.js?commonjs-module": [
-    "/assets/_id_.827ef650.js",
+    "/assets/_id_.8605c8c3.js",
     "/assets/_id_.0ae8d7d7.css"
   ],
   "node_modules/creditcard.js/dist/creditcard.js": [
-    "/assets/_id_.827ef650.js",
+    "/assets/_id_.8605c8c3.js",
     "/assets/_id_.0ae8d7d7.css"
   ],
   "src/pages/payment/worldpay/[id].vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/_id_.827ef650.js",
+    "/assets/_id_.8605c8c3.js",
     "/assets/_id_.0ae8d7d7.css"
   ],
   "src/pages/payment/worldpay/[id].vue?vue&type=style&index=0&scoped=53b2d113&lang.css": [
-    "/assets/_id_.827ef650.js",
+    "/assets/_id_.8605c8c3.js",
     "/assets/_id_.0ae8d7d7.css"
   ],
   "src/pages/payment/worldpay/[id].vue": [
-    "/assets/_id_.827ef650.js",
+    "/assets/_id_.8605c8c3.js",
     "/assets/_id_.0ae8d7d7.css"
   ]
 }
